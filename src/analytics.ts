@@ -7,6 +7,7 @@
 //   project_click    { project_name, link_location }
 //   section_click    { link_target, link_location }   in-page links (#referenssit …)
 //   language_switch  { language }
+//   share            { method, content_type: 'article', item_id }   blog share buttons
 
 const GA_MEASUREMENT_ID = 'G-BNFS0FEL37'
 const CONSENT_KEY = 'steellabs-analytics-consent'
@@ -90,10 +91,18 @@ function track(event: string, params: Record<string, string>) {
   gtag('event', event, params)
 }
 
+/** Blog share buttons (GA4's recommended `share` event). */
+export function trackShare(method: string, itemId: string) {
+  track('share', { method, content_type: 'article', item_id: itemId })
+}
+
 function linkLocation(el: Element): string {
   if (el.closest('.site-header')) return 'header'
   if (el.closest('.hero')) return 'hero'
   if (el.closest('#referenssit')) return 'projects'
+  if (el.closest('#blogi, .blog-index')) return 'blog'
+  if (el.closest('.reader')) return 'post'
+  if (el.closest('#ura')) return 'careers'
   if (el.closest('.site-footer')) return 'footer'
   return 'page'
 }
@@ -113,6 +122,8 @@ function onClick(e: MouseEvent) {
     track('contact_click', { contact_method: 'linkedin', link_location: location })
   } else if (location === 'projects' && /^https?:/.test(href)) {
     track('project_click', { project_name: new URL(href).hostname, link_location: location })
+  } else if (link.closest('.share')) {
+    // tracked by the share buttons themselves
   } else if (href.startsWith('#')) {
     track('section_click', { link_target: href, link_location: location })
   }

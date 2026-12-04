@@ -2,19 +2,40 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import BlogTeaser from './components/BlogTeaser'
+import Careers from './components/Careers'
+import BlogIndex from './components/BlogIndex'
+import BlogPost from './components/BlogPost'
 import Footer from './components/Footer'
 import ConsentBanner from './components/ConsentBanner'
 import { LanguageProvider } from './i18n/LanguageContext'
-import type { Locale } from './i18n/content'
+import type { Route } from './routes'
 
-export default function App({ locale }: { locale: Locale }) {
+function Page({ route }: { route: Route }) {
+  switch (route.page) {
+    case 'home':
+      return (
+        <>
+          <Hero />
+          <Skills />
+          <Projects />
+          <BlogTeaser />
+          <Careers />
+        </>
+      )
+    case 'blog':
+      return <BlogIndex />
+    case 'post':
+      return <BlogPost postId={route.postId} />
+  }
+}
+
+export default function App({ route }: { route: Route }) {
   return (
-    <LanguageProvider locale={locale}>
+    <LanguageProvider route={route}>
       <Header />
       <main>
-        <Hero />
-        <Skills />
-        <Projects />
+        <Page route={route} />
       </main>
       <Footer />
       <ConsentBanner />

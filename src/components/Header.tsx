@@ -1,13 +1,27 @@
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useLanguage } from '../i18n/LanguageContext'
+import { relativeHref } from '../routes'
 
 export default function Header() {
-  const { t } = useLanguage()
+  const { t, locale, route } = useLanguage()
+  const home = { page: 'home', locale } as const
+  const onHome = route.page === 'home'
+
+  // Home-page anchors become links back to the home page from other pages.
+  // #yhteys is the footer, which every page has.
+  const hrefFor = (href: string, page?: 'blog') => {
+    if (page === 'blog') return relativeHref(route, { page: 'blog', locale })
+    if (onHome || href === '#yhteys') return href
+    return relativeHref(route, home, href)
+  }
+
+  const isCurrent = (page?: 'blog') =>
+    page === 'blog' && (route.page === 'blog' || route.page === 'post')
 
   return (
     <header className="site-header">
-      <a href="#top" className="brand">
+      <a href={onHome ? '#top' : relativeHref(route, home)} className="brand">
         <Logo className="brand-logo" />
         <span className="brand-name">
           STEEL<span className="brand-name-accent">LABS</span>
@@ -15,7 +29,12 @@ export default function Header() {
       </a>
       <nav className="site-nav">
         {t.nav.links.map((link) => (
-          <a key={link.href} href={link.href}>
+          <a
+            key={link.href}
+            href={hrefFor(link.href, link.page)}
+            className={isCurrent(link.page) ? 'nav-current' : undefined}
+            aria-current={isCurrent(link.page) ? 'page' : undefined}
+          >
             {link.label}
           </a>
         ))}

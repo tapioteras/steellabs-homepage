@@ -11,8 +11,10 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 }
 
 type NavLink = {
+  /** In-page anchor on the home page (e.g. #osaaminen), or a page of its own */
   href: string
   label: string
+  page?: 'blog'
 }
 
 type SkillItem = {
@@ -59,6 +61,38 @@ export type Content = {
     linkLabel: string
     items: ProjectItem[]
   }
+  blog: {
+    eyebrow: string
+    heading: string
+    intro: string
+    metaTitle: string
+    metaDescription: string
+    readMore: string
+    allPosts: string
+    backToBlog: string
+    readingTime: string
+    length: string
+    index: string
+    published: string
+    progress: string
+    endOfLog: string
+    ctaHeading: string
+    ctaText: string
+  }
+  careers: {
+    eyebrow: string
+    heading: string
+    status: string
+    text: string
+    follow: string
+  }
+  share: {
+    label: string
+    native: string
+    copy: string
+    copied: string
+    copyPrompt: string
+  }
   consent: {
     title: string
     text: string
@@ -87,6 +121,8 @@ export const content: Record<Locale, Content> = {
       links: [
         { href: '#osaaminen', label: 'Skills' },
         { href: '#referenssit', label: 'Work' },
+        { href: 'blog', label: 'Blog', page: 'blog' },
+        { href: '#ura', label: 'Careers' },
         { href: '#yhteys', label: 'Contact' },
       ],
       cta: 'Get in touch',
@@ -158,6 +194,40 @@ export const content: Record<Locale, Content> = {
         },
       ],
     },
+    blog: {
+      eyebrow: '// field logs',
+      heading: 'Blog',
+      intro:
+        'Notes from building things with AI: experiments, hobby projects and lessons that carry over to client work.',
+      metaTitle: 'Blog – Steel Labs',
+      metaDescription:
+        'Steel Labs blog: practical notes on building with AI, from hobby projects to lessons for client work.',
+      readMore: 'Read log →',
+      allPosts: 'All posts →',
+      backToBlog: '← All logs',
+      readingTime: 'min read',
+      length: 'Length',
+      index: 'Contents',
+      published: 'Published',
+      progress: 'Read',
+      endOfLog: '// end of log',
+      ctaHeading: 'Want results like this at work?',
+      ctaText: 'The same approach works for teams and organizations: clear goals, small steps and AI doing the heavy lifting.',
+    },
+    careers: {
+      eyebrow: '// careers',
+      heading: 'Join Steel Labs?',
+      status: 'No open positions',
+      text: 'There are no open positions at the moment. Follow Steel Labs on LinkedIn to hear first when that changes.',
+      follow: 'Follow on LinkedIn ↗',
+    },
+    share: {
+      label: 'Share',
+      native: 'Share…',
+      copy: 'Copy link',
+      copied: 'Link copied',
+      copyPrompt: 'Copy the link:',
+    },
     footer: {
       eyebrow: '// contact',
       heading: 'Ready to build the next demoable result?',
@@ -185,6 +255,8 @@ export const content: Record<Locale, Content> = {
       links: [
         { href: '#osaaminen', label: 'Osaaminen' },
         { href: '#referenssit', label: 'Referenssit' },
+        { href: 'blog', label: 'Blogi', page: 'blog' },
+        { href: '#ura', label: 'Ura' },
         { href: '#yhteys', label: 'Yhteys' },
       ],
       cta: 'Ota yhteyttä',
@@ -255,6 +327,40 @@ export const content: Record<Locale, Content> = {
           description: 'Nopeatempoinen tasapainopeli, AI-kehitetty.',
         },
       ],
+    },
+    blog: {
+      eyebrow: '// kenttäloki',
+      heading: 'Blogi',
+      intro:
+        'Muistiinpanoja tekoälyn kanssa rakentamisesta: kokeiluja, harrasteprojekteja ja oppeja, jotka kantavat asiakastöihin asti.',
+      metaTitle: 'Blogi – Steel Labs',
+      metaDescription:
+        'Steel Labsin blogi: käytännön havaintoja tekoälyn kanssa rakentamisesta harrasteprojekteista asiakastöihin.',
+      readMore: 'Lue loki →',
+      allPosts: 'Kaikki kirjoitukset →',
+      backToBlog: '← Kaikki lokit',
+      readingTime: 'min lukuaika',
+      length: 'Lukuaika',
+      index: 'Sisältö',
+      published: 'Julkaistu',
+      progress: 'Luettu',
+      endOfLog: '// lokin loppu',
+      ctaHeading: 'Saman otteen omaan organisaatioon?',
+      ctaText: 'Sama lähestymistapa toimii tiimeissä ja organisaatioissa: selkeä tavoite, pienet askeleet ja tekoäly tekemässä raskaan työn.',
+    },
+    careers: {
+      eyebrow: '// ura',
+      heading: 'Töihin Steel Labsille?',
+      status: 'Ei avoimia positioita',
+      text: 'Tällä hetkellä meillä ei ole avoimia positioita. Seuraa Steel Labsia LinkedInissä, niin kuulet ensimmäisten joukossa, kun tilanne muuttuu.',
+      follow: 'Seuraa LinkedInissä ↗',
+    },
+    share: {
+      label: 'Jaa',
+      native: 'Jaa…',
+      copy: 'Kopioi linkki',
+      copied: 'Linkki kopioitu',
+      copyPrompt: 'Kopioi linkki:',
     },
     footer: {
       eyebrow: '// yhteys',

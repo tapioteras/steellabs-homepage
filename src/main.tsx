@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
-import { localeFromPath } from './i18n/LanguageContext'
+import { routeFromPath } from './routes'
 import { initAnalytics } from './analytics'
 
 initAnalytics()
@@ -10,7 +10,7 @@ initAnalytics()
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App locale={localeFromPath(window.location.pathname)} />
+    <App route={routeFromPath(window.location.pathname)} />
   </StrictMode>
 )
 
