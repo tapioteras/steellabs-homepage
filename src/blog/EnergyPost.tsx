@@ -14,7 +14,7 @@ export const energySections: Record<Locale, PostSection[]> = {
     { id: 'tyotapa', label: 'Työtapa: tmux ja Claude' },
     { id: 'arkkitehtuuri', label: 'Arkkitehtuuri' },
     { id: 'akku', label: 'Läppäri palvelimena' },
-    { id: 'data', label: 'Data ja dashboardit' },
+    { id: 'data', label: 'Data ja näkymät' },
     { id: 'verkko', label: 'Nettikatkojen jäljillä' },
     { id: 'tietoturva', label: 'Tietoturva' },
     { id: 'opit', label: 'Opit' },
@@ -53,196 +53,200 @@ export function EnergyPostFi() {
   return (
     <>
       <p className="post-lede">
-        Kaikki alkoi siitä, kun kaapin perältä löytyi vanha Intel-Mac. Vähän myöhemmin se
-        pyöritti Linux Mintiä, luki sähkömittaria kymmenen sekunnin välein ja oli kerännyt niin hyvää
-        dataa nettikatkoista, että valokuituoperaattori vaihtaa meille uuden mediamuuntimen. Enkä
-        kirjoittanut riviäkään koodia itse.
+        Kaikki alkoi siitä, kun löysin kaapin perältä vanhan Intel-Macin. Pian siinä pyöri Linux
+        Mint, ja kone luki sähkömittaria kymmenen sekunnin välein. Se keräsi myös tietoa
+        nettikatkoista, ja niiden perusteella valokuituoperaattori vaihtaa meille uuden
+        mediamuuntimen. Itse en kirjoittanut riviäkään koodia.
+      </p>
+      <p>
+        Se ei johdu siitä, ettenkö osaisi. Olen koodannut yläasteelta asti ja tehnyt
+        ohjelmistokehitystä työkseni yli viisitoista vuotta, myös kehitystiimejä johtaen. Nykyään
+        olen uppoutunut tekoälyavusteiseen kehittämiseen. Minulle sen ydin on tämä: pitkä kokemus
+        koodaamisesta ja tiimin johtamisesta yhdistyy tekoälyyn. Kokemus kertoo, mitä kannattaa
+        rakentaa ja miten. Tekoäly hoitaa toteutuksen. Tämä projekti on siitä hyvä esimerkki.
       </p>
 
       <h2 id="alku">Kaapin perältä</h2>
       <p>
-        Oman sähkönkulutuksen seuraaminen on ollut haaveissa vuosia. Kiinnostaa, mihin kilowatit
-        oikeasti menevät, miltä kulutus näyttää pörssisähkön hintaa vasten ja mitä tapahtuu, kun
-        ulkona paukkuu pakkanen. Ruuhkavuosien keskellä sellainen projekti on kuitenkin aina jäänyt
-        sinne "sitten joskus" -listalle.
+        Olen haaveillut vuosia, että voisin seurata omaa sähkönkulutustani. Halusin tietää, mihin
+        kilowatit oikeasti menevät, miten kulutus vaihtelee pörssisähkön hinnan mukaan ja mitä
+        tapahtuu kovilla pakkasilla. Ruuhkavuosina projekti jäi kuitenkin aina "sitten joskus"
+        -listalle.
       </p>
       <p>
-        Tekoälyaikakausi muutti yhtälön. Kun toteutuksen voi delegoida, harrasteprojekti mahtuu
-        iltojen lomaan, kunhan on selkeä käsitys siitä, mitä haluaa. Kun vanha Mac sitten osui käteen,
-        ikkuna oli auki.
+        Tekoäly muutti tilanteen. Kun toteutuksen voi antaa tekoälylle, harrasteprojekti mahtuu
+        iltojen lomaan. Riittää, että tietää, mitä haluaa. Kun vanha Mac löytyi, tilaisuus oli
+        vihdoin käsillä.
       </p>
-      <p>Lähtöasetelma oli yksinkertainen:</p>
+      <p>Lähtökohta oli yksinkertainen:</p>
       <ul>
         <li>
-          <strong>Rauta:</strong> vanha Intel-Mac, johon asensin Linux Mintin. Kevyt, vakaa ja
-          vanhalla raudalla yllättävän sutjakka.
+          <strong>Laite:</strong> vanha Intel-Mac, johon asensin Linux Mintin. Käyttöjärjestelmä on
+          kevyt ja vakaa, ja se toimii vanhallakin koneella yllättävän sujuvasti.
         </li>
         <li>
           <strong>Mittaus:</strong> HomeWizard P1 -mittari, joka kytketään sähkömittarin
-          HAN-porttiin. Portti pitää ensin pyytää verkkoyhtiöltä auki, mutta se hoitui
-          helposti.
+          HAN-porttiin. Verkkoyhtiön täytyy ensin avata portti, mutta pyyntö hoitui helposti.
         </li>
         <li>
-          <strong>Tekijä:</strong> Claude. Minä kerroin, mitä halutaan; Claude suunnitteli,
-          asensi, konfiguroi ja korjasi.
+          <strong>Toteuttaja:</strong> Claude. Minä kerroin, mitä halusin. Claude suunnitteli,
+          asensi, määritti ja korjasi.
         </li>
       </ul>
 
       <h2 id="tyotapa">Työtapa: tmux ja Claude</h2>
       <p>
-        Koko rakennus tehtiin Linuxin komentorivillä. Otin pääkoneeltani sisäverkossa
-        SSH-yhteyden Maciin ja avasin tmuxiin useamman ikkunan, joista jokaisessa pyöri oma
-        Claude-istunto omalla tehtävällään:
+        Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani kotiverkossa SSH-yhteyden
+        Maciin ja avasin tmuxiin useita ikkunoita. Jokaisessa ikkunassa oli oma Claude-istunto ja
+        oma tehtävä:
       </p>
       <ul>
-        <li>yksi ikkuna pystytti Home Assistantin Docker-konttiin ja konfiguroi sen,</li>
-        <li>toinen viritti Macin virta-asetukset palvelinkäyttöön,</li>
-        <li>kolmas nosti Grafanan omaan konttiinsa ja rakensi dashboardit.</li>
+        <li>ensimmäinen asensi Home Assistantin Docker-konttiin ja määritti sen,</li>
+        <li>toinen sääti Macin virta-asetukset palvelinkäyttöön sopiviksi,</li>
+        <li>kolmas asensi Grafanan omaan konttiinsa ja rakensi näkymät.</li>
       </ul>
       <p>
-        Käytännössä tuntui siltä kuin olisi johtanut pientä tiimiä: annoin jokaiselle selkeän
-        tehtävän, kävin välillä katsomassa tilanteen ja tein päätökset. tmuxin ansiosta istunnot
-        pysyvät hengissä, vaikka yhteys katkeaisi, joten työt jatkuvat siitä mihin jäätiin.
+        Tuntui kuin olisin johtanut pientä tiimiä. Annoin jokaiselle selkeän tehtävän, kävin
+        välillä katsomassa tilannetta ja tein päätökset. tmux pitää istunnot käynnissä, vaikka
+        yhteys katkeaisi. Työ jatkuu siitä, mihin se jäi.
       </p>
       <p>
-        Myöhemmin Claude muutti pysyvästi palvelimelle. UniFi-verkon Teleport-VPN:n kautta
-        pääsen kotiverkkoon turvallisesti mistä tahansa, ja puhelimeen asennettu SSH-asiakas tekee
-        promptaamisesta mahdollista mistä tahansa. Kun keksin uuden idean bussipysäkillä, se
-        menee suoraan oikeaan tmux-ikkunaan.
+        Myöhemmin siirsin Clauden pysyvästi palvelimelle. UniFi-verkon Teleport-VPN:n avulla pääsen
+        kotiverkkoon turvallisesti mistä tahansa. Puhelimessa on SSH-sovellus, joten voin antaa
+        Claudelle ohjeita missä vain. Jos saan idean bussipysäkillä, kirjoitan sen suoraan oikeaan
+        tmux-ikkunaan.
       </p>
 
       <h2 id="arkkitehtuuri">Arkkitehtuuri</h2>
-      <p>Kokonaisuus näyttää ylätasolla tältä:</p>
+      <p>Kokonaisuus pääpiirteissään:</p>
       <Figure
         locale="fi"
-        caption="Kuva 1. Sähkömittarin data kulkee HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille, siitä InfluxDB:hen ja lopulta Grafanaan. Etäkäyttö kulkee aina VPN:n kautta."
+        caption="Kuva 1. Sähkömittarin tiedot kulkevat HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille. Sieltä ne tallentuvat InfluxDB:hen ja näkyvät Grafanassa. Etäyhteys kulkee aina VPN:n kautta."
       />
       <ul>
         <li>
-          <strong>HomeWizard P1</strong> lukee mittarin telegrammeja ja tarjoaa ne paikallisen
+          <strong>HomeWizard P1</strong> lukee mittarin lukemat ja jakaa ne kotiverkossa oman
           rajapinnan kautta. Pilvipalvelua ei tarvita.
         </li>
         <li>
-          <strong>Keräin</strong> on pieni Python-palvelu, joka hakee mittarin arvot 10 sekunnin
-          välein ja yhdistää rinnalle avointa dataa: säähavainnot sekä pörssisähkön hinnan.
+          <strong>Keräin</strong> on pieni Python-palvelu. Se hakee mittarin lukemat 10 sekunnin
+          välein ja lisäksi avointa dataa: säähavainnot ja pörssisähkön hinnan.
         </li>
         <li>
-          <strong>Home Assistant</strong> hoitaa integraatiot ja automaatiot, kuten ilmoitukset
-          puhelimeen.
+          <strong>Home Assistant</strong> hoitaa integraatiot ja automaatiot, esimerkiksi
+          ilmoitukset puhelimeen.
         </li>
         <li>
-          <strong>Verkkovahti</strong> mittaa yhteyskatkoja ja yrittää päätellä niille juurisyyn.
+          <strong>Verkkovahti</strong> mittaa yhteyskatkoja ja selvittää, mistä ne johtuvat.
         </li>
         <li>
-          <strong>InfluxDB</strong> on aikasarjadataan optimoitu tietokanta, johon kaikki valuu.
+          <strong>InfluxDB</strong> on aikasarjoille tehty tietokanta. Kaikki tiedot tallentuvat sinne.
         </li>
         <li>
-          <strong>Grafana</strong> tekee datasta näkymiä, joita oikeasti jaksaa katsoa.
+          <strong>Grafana</strong> näyttää tiedot selkeinä näkyminä, joita oikeasti jaksaa katsoa.
         </li>
       </ul>
       <p>
-        Kaikki palvelut pyörivät Docker-konteissa, joten kokonaisuuden voi pystyttää, päivittää
-        tai siirtää toiselle koneelle muutamalla komennolla.
+        Kaikki palvelut toimivat Docker-konteissa. Siksi kokonaisuuden voi asentaa, päivittää tai
+        siirtää toiselle koneelle muutamalla komennolla.
       </p>
 
       <h2 id="akku">Läppäri palvelimena</h2>
       <p>
-        Kannettava on yllättävän hyvä kotipalvelin: hiljainen, vähävirtainen, ja siinä on
-        sisäänrakennettu UPS eli akku. Palvelinkäytössä on kuitenkin pari kompastuskiveä, jotka
-        Claude ratkoi minun puolestani:
+        Kannettava on yllättävän hyvä kotipalvelin. Se on hiljainen ja kuluttaa vähän sähköä, ja
+        sen akku toimii varavirtalähteenä. Palvelinkäytössä on kuitenkin muutama sudenkuoppa,
+        jotka Claude ratkaisi:
       </p>
       <ul>
         <li>
-          <strong>Kansi kiinni, kone päällä.</strong> Lepotila ja kannen sulkeminen eivät saa
-          pysäyttää palvelimen töitä.
+          <strong>Kansi kiinni, kone päällä.</strong> Kone ei saa mennä lepotilaan, kun kannen
+          sulkee.
         </li>
         <li>
-          <strong>Virransäästö.</strong> Turhat osat, kuten erillisnäytönohjain, ajetaan
-          säästötilaan.
+          <strong>Virransäästö.</strong> Tarpeettomat osat, kuten erillinen näytönohjain, ovat
+          säästötilassa.
         </li>
         <li>
-          <strong>Akun hoito.</strong> Jatkuvasti täyteen ladattu akku vanhenee nopeasti ja voi
-          pahimmillaan turvota. Ratkaisuksi asennettiin <code>applesmc-next</code>, DKMS:n kautta
-          käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Akku
-          pysyy nyt noin 60 prosentissa, ja systemd-palvelu palauttaa rajan joka käynnistyksessä.
+          <strong>Akun hoito.</strong> Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi
+          jopa turvota. Siksi Claude asensi <code>applesmc-next</code>-moduulin. Se on
+          DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan.
+          Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone
+          käynnistyy.
         </li>
       </ul>
-      <p>
-        Bonuksena lyhyet sähkökatkot eivät kaada palvelinta, vaan akku kantaa yli.
-      </p>
+      <p>Lisäksi palvelin selviää lyhyistä sähkökatkoista, koska akku pitää sen käynnissä.</p>
 
-      <h2 id="data">Data ja dashboardit</h2>
+      <h2 id="data">Data ja näkymät</h2>
       <p>
-        Kun dataa tulee kymmenen sekunnin välein vaihekohtaisesti, siitä alkaa nähdä asioita,
-        joita kuukausilaskusta ei ikinä huomaa:
+        Kun tietoa tulee kymmenen sekunnin välein jokaisesta vaiheesta, näkee asioita, jotka eivät
+        kuukausilaskusta selviä:
       </p>
       <ul>
-        <li>kulutus suhteessa pörssisähkön hintaan ja ulkolämpötilaan,</li>
-        <li>toistuvien kuormien tunnistus: lämmityslaitteet piirtävät vaihedataan selvän sormenjäljen,</li>
-        <li>vaihevirtojen seuranta ja hälytykset puhelimeen, jos pääsulakkeet alkavat olla koetuksella,</li>
-        <li>omat muistiinpanot graafeihin, jolloin esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.</li>
+        <li>miten kulutus vaihtelee pörssisähkön hinnan ja ulkolämpötilan mukaan,</li>
+        <li>mitkä kuormat toistuvat: lämmityslaitteet jättävät vaihetietoihin selvän sormenjäljen,</li>
+        <li>vaihevirrat, ja puhelimeen tulee hälytys, jos pääsulakkeet ovat koetuksella,</li>
+        <li>omat muistiinpanot kaavioissa: esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.</li>
       </ul>
       <p>
-        Parasta on, että uusi näkymä on yhden promptin päässä: "lisää paneeli, joka näyttää…" ja
-        hetken päästä se on siellä.
+        Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka
+        näyttää…", ja hetken päästä se on valmis.
       </p>
 
       <h2 id="verkko">Nettikatkojen jäljillä</h2>
       <p>
-        Sivujuonena oli ärsyttävä ongelma: videopuhelut pätkivät ja peleissä tuli välillä
-        lagipiikkejä. Kun palvelin kerran jo pyöri, promptasin Grafanaan myös palvelun, joka
-        mittaa yhteyskatkoja ja erottelee, onko vika lähiverkossa vai internetyhteydessä.
+        Samalla ratkesi toinen ärsyttävä ongelma. Videopuhelut pätkivät, ja peleissä oli välillä
+        viivepiikkejä. Koska palvelin oli jo käynnissä, pyysin Claudea tekemään Grafanaan palvelun,
+        joka mittaa yhteyskatkoja. Palvelu kertoo myös, onko vika kotiverkossa vai
+        internetyhteydessä.
       </p>
       <p>
-        Kun dataa oli kertynyt tarpeeksi, kuvio oli selvä: katkot olivat yhteyden puolella, eivät
-        omassa Wi-Fissä. Vein katkoista CSV-dumpin ja lähetin sen valokuituoperaattorille. Sen
-        sijaan että keskustelu olisi jäänyt tasolle "netti pätkii joskus", heillä oli käsissään
-        aikaleimat ja kestot. Vika tunnistettiin, ja mediamuuntimen vaihdolle on sovittu aika.
+        Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät
+        omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille.
+        Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot.
+        He löysivät vian, ja mediamuuntimen vaihdolle on sovittu aika.
       </p>
-      <p>
-        Data voitti mutun. Jatko-osassa nähdään, siistiytyykö käyrä vaihdon jälkeen.
-      </p>
+      <p>Data voitti mutun. Jatko-osassa nähdään, tasaantuuko käyrä vaihdon jälkeen.</p>
 
       <h2 id="tietoturva">Tietoturva</h2>
       <p>
-        Kotipalvelin, joka tietää sähkönkulutuksesi minuutilleen, kertoo myös paljon arjestasi.
-        Siksi muutama periaate oli alusta asti selvä:
+        Kotipalvelin, joka tietää sähkönkulutuksesi minuutin tarkkuudella, kertoo paljon myös
+        arjestasi. Siksi päätin muutamasta periaatteesta heti alussa:
       </p>
       <ul>
-        <li>internetiin ei avata yhtään porttia, vaan etäkäyttö kulkee ainoastaan VPN:n kautta,</li>
-        <li>tietokanta vastaa vain palvelimelle itselleen, ei edes lähiverkkoon,</li>
+        <li>internetiin ei ole avattu yhtään porttia, vaan etäyhteys kulkee vain VPN:n kautta,</li>
+        <li>tietokantaan pääsee vain palvelimelta itseltään, ei edes kotiverkosta,</li>
         <li>tunnukset ja avaimet ovat omassa tiedostossaan, eivät koodissa,</li>
-        <li>integraatioilla on vain ne oikeudet, joita ne tarvitsevat (esim. verkon tiedot luetaan vain luku -tunnuksella).</li>
+        <li>integraatioilla on vain tarvittavat oikeudet. Esimerkiksi verkon tiedot luetaan tunnuksella, jolla voi vain lukea.</li>
       </ul>
       <p>
-        Sama periaate koskee tätä kirjoitusta: arkkitehtuuri on tarkoituksella ylätasolla, eikä
-        siitä löydy osoitteita, verkkojen nimiä tai yksityiskohtia kodista.
+        Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirteissään, enkä
+        kerro osoitteita, verkkojen nimiä tai yksityiskohtia kodista.
       </p>
 
       <h2 id="opit">Opit</h2>
       <ul>
         <li>
-          <strong>Tekoäly nostaa abstraktiotasoa.</strong> Minun roolini oli olla arkkitehti ja
-          tuoteomistaja, Clauden rooli toteuttaja. Ymmärrystä tarvitaan edelleen, mutta sitä
-          käytetään eri kohtaan.
+          <strong>Kokemus on tekoälyn kanssa entistä arvokkaampaa.</strong> Minä olin arkkitehti
+          ja tuoteomistaja, Claude toteuttaja. Vuosien koodauskokemus ja tiimin johtaminen auttavat
+          tässä eniten: tiedän, mitä pyytää, ja huomaan, kun tulos ei ole riittävän hyvä.
         </li>
         <li>
-          <strong>Pienet palat ja rinnakkaisuus.</strong> Selkeärajaiset tehtävät omiin
-          tmux-ikkunoihinsa toimivat paremmin kuin yksi jättiprompti.
+          <strong>Pienet palat rinnakkain.</strong> Kun tehtävät on rajattu selkeästi ja jokaisella
+          on oma tmux-ikkuna, työ sujuu paremmin kuin yhdellä jättipyynnöllä.
         </li>
         <li>
-          <strong>Data muuttaa keskustelun.</strong> Aikaleimattu CSV sai aikaan sen, mihin
-          puhelinjonossa valittaminen ei pystynyt.
+          <strong>Data muuttaa keskustelun.</strong> CSV-tiedosto kellonaikoineen sai aikaan sen,
+          mihin valittaminen puhelinjonossa ei pystynyt.
         </li>
         <li>
-          <strong>Vanha rauta kelpaa.</strong> Kaapissa lojunut kone tekee nyt hyödyllisempää työtä
+          <strong>Vanha kone kelpaa.</strong> Kaapissa lojunut kone tekee nyt hyödyllisempää työtä
           kuin koskaan.
         </li>
       </ul>
       <p>
-        Tämä on puhtaasti vapaa-ajan harrasteprojekti, mutta otteeltaan sama, jolla autan
-        asiakkaita: selkeä tavoite, pienet askeleet, nopeasti näkyvä tulos ja tekoäly tekemässä
-        raskaan työn. Jos sama lähestymistapa kiinnostaa omassa organisaatiossa, ota yhteyttä.
+        Tämä on vapaa-ajan harrasteprojekti, mutta tein sen samalla otteella kuin asiakastyöt:
+        selkeä tavoite, pienet askeleet, nopeasti näkyvä tulos ja tekoäly tekemässä raskaan työn.
+        Jos haluat kokeilla samaa omassa organisaatiossasi, ota yhteyttä.
       </p>
     </>
   )
@@ -256,6 +260,13 @@ export function EnergyPostEn() {
         it was running Linux Mint, reading my electricity meter every ten seconds, and had
         collected such solid data on internet outages that my fiber provider is swapping in a new
         media converter. And I didn't write a single line of code myself.
+      </p>
+      <p>
+        Not because I can't. I've been coding since middle school and have built software for a
+        living for more than fifteen years, including leading development teams. These days I'm
+        deep into AI-assisted development, and for me the point is this: combining long experience
+        in coding and team leadership with AI. Experience tells you what to build and how; AI
+        handles the implementation. This project is a good example.
       </p>
 
       <h2 id="start">From the closet</h2>
@@ -415,9 +426,9 @@ export function EnergyPostEn() {
       <h2 id="lessons">Lessons</h2>
       <ul>
         <li>
-          <strong>AI raises the level of abstraction.</strong> My role was architect and product
-          owner, Claude's was the implementer. You still need understanding, but you spend it
-          somewhere else.
+          <strong>Experience matters more with AI, not less.</strong> I was the architect and
+          product owner, Claude the implementer. Years of coding and leading teams help the most
+          here: I know what to ask for, and I can tell when the result isn't good enough.
         </li>
         <li>
           <strong>Small pieces, in parallel.</strong> Well-scoped tasks in their own tmux windows

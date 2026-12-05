@@ -332,10 +332,10 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// kenttäloki',
       heading: 'Blogi',
       intro:
-        'Muistiinpanoja tekoälyn kanssa rakentamisesta: kokeiluja, harrasteprojekteja ja oppeja, jotka kantavat asiakastöihin asti.',
+        'Kokemuksia tekoälyn kanssa rakentamisesta: kokeiluja, harrasteprojekteja ja oppeja, joista on hyötyä myös asiakastöissä.',
       metaTitle: 'Blogi – Steel Labs',
       metaDescription:
-        'Steel Labsin blogi: käytännön havaintoja tekoälyn kanssa rakentamisesta harrasteprojekteista asiakastöihin.',
+        'Steel Labsin blogi: käytännön kokemuksia tekoälyn hyödyntämisestä harrasteprojekteissa ja asiakastöissä.',
       readMore: 'Lue loki →',
       allPosts: 'Kaikki kirjoitukset →',
       backToBlog: '← Kaikki lokit',
@@ -345,14 +345,14 @@ export const content: Record<Locale, Content> = {
       published: 'Julkaistu',
       progress: 'Luettu',
       endOfLog: '// lokin loppu',
-      ctaHeading: 'Saman otteen omaan organisaatioon?',
-      ctaText: 'Sama lähestymistapa toimii tiimeissä ja organisaatioissa: selkeä tavoite, pienet askeleet ja tekoäly tekemässä raskaan työn.',
+      ctaHeading: 'Haluatko saman otteen omaan organisaatioosi?',
+      ctaText: 'Sama tapa toimii myös tiimeissä ja organisaatioissa: selkeä tavoite, pienet askeleet ja tekoäly tekemässä raskaan työn.',
     },
     careers: {
       eyebrow: '// ura',
       heading: 'Töihin Steel Labsille?',
-      status: 'Ei avoimia positioita',
-      text: 'Tällä hetkellä meillä ei ole avoimia positioita. Seuraa Steel Labsia LinkedInissä, niin kuulet ensimmäisten joukossa, kun tilanne muuttuu.',
+      status: 'Ei avoimia työpaikkoja',
+      text: 'Meillä ei ole tällä hetkellä avoimia työpaikkoja. Seuraa Steel Labsia LinkedInissä, niin kuulet ensimmäisten joukossa, kun tilanne muuttuu.',
       follow: 'Seuraa LinkedInissä ↗',
     },
     share: {

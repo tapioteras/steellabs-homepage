@@ -43,7 +43,7 @@ export const posts: Post[] = [
         slug: 'vanha-mac-energiaseuranta',
         title: 'Vanha Mac kaapin perältä: oma energia- ja verkkoseuranta tekoälyn kanssa',
         description:
-          'Miten kaapista löytynyt Intel Mac muuttui kotipalvelimeksi, joka seuraa sähkönkulutusta ja nettikatkoja – rakennettu kokonaan Claudea promptaamalla.',
+          'Kaapista löytynyt Intel-Mac muuttui kotipalvelimeksi, joka seuraa sähkönkulutusta ja nettikatkoja. Rakensin kaiken Clauden avulla kirjoittamatta itse riviäkään koodia.',
         sections: energySections.fi,
         Body: EnergyPostFi,
       },
