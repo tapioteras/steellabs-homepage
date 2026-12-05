@@ -80,6 +80,8 @@ export default function BlogPost({ postId }: { postId: string }) {
                 ))}
               </ol>
               <dl className="reader-meta">
+                <dt>{t.blog.author}</dt>
+                <dd>{post.author}</dd>
                 <dt>{t.blog.published}</dt>
                 <dd>
                   <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
@@ -98,7 +100,7 @@ export default function BlogPost({ postId }: { postId: string }) {
           <div className="reader-screen" ref={screenRef}>
             <header className="post-header">
               <span className="section-eyebrow">
-                {logId} · {formatDate(post.date, locale)}
+                {logId} · {post.author} · {formatDate(post.date, locale)}
               </span>
               <h1 className="post-title">{tr.title}</h1>
               <ShareButtons url={url} title={tr.title} id={post.id} />

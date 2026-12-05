@@ -72,6 +72,7 @@ export type Content = {
     backToBlog: string
     readingTime: string
     length: string
+    author: string
     index: string
     published: string
     progress: string
@@ -133,12 +134,12 @@ export const content: Record<Locale, Content> = {
       titleLine1: 'AI into action.',
       titleLine2Prefix: 'Value made',
       titleLine2Accent: 'visible.',
-      lede: 'I help teams and organizations bring AI into everyday work, one step at a time — and I lead, code, and build analytics myself when that’s the best way to create value. Sometimes the answer is code, sometimes it isn’t. Always a visible, demoable result.',
+      lede: 'We help teams and organizations bring AI into everyday work, one step at a time — and we lead, code, and build analytics ourselves when that’s the best way to create value. Sometimes the answer is code, sometimes it isn’t. Always a visible, demoable result.',
       ctaSecondary: 'See examples',
     },
     skills: {
       eyebrow: '// current expertise',
-      heading: 'What I bring to the table',
+      heading: 'What we bring to the table',
       intro:
         'The goal is always value creation — sometimes that means writing code, sometimes it means something else. What matters is a visible result you can demo to the client, regularly.',
       items: [
@@ -146,7 +147,7 @@ export const content: Record<Locale, Content> = {
           tag: '01',
           title: 'AI coaching for teams & organizations',
           description:
-            'I take AI adoption through step by step — from pilot to everyday use across the whole organization.',
+            'We take AI adoption through step by step — from pilot to everyday use across the whole organization.',
         },
         {
           tag: '02',
@@ -172,7 +173,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// examples',
       heading: 'Samples of the work',
       intro:
-        'Everything below was built AI-assisted — the same approach I use when building for clients.',
+        'Everything below was built AI-assisted — the same approach we use when building for clients.',
       badge: 'AI-built',
       linkLabel: 'Open site →',
       items: [
@@ -207,6 +208,7 @@ export const content: Record<Locale, Content> = {
       backToBlog: '← All logs',
       readingTime: 'min read',
       length: 'Length',
+      author: 'Author',
       index: 'Contents',
       published: 'Published',
       progress: 'Read',
@@ -267,12 +269,12 @@ export const content: Record<Locale, Content> = {
       titleLine1: 'Tekoäly käyttöön.',
       titleLine2Prefix: 'Arvo',
       titleLine2Accent: 'näkyväksi.',
-      lede: 'Autan tiimejä ja organisaatioita ottamaan AI:n osaksi arkea, vaihe vaiheelta — ja johdan, koodaan ja rakennan analytiikkaa kun se on paras tapa tuottaa arvoa. Joskus ratkaisu on koodia, joskus jotain muuta. Aina näkyvä, demottava tulos.',
+      lede: 'Autamme tiimejä ja organisaatioita ottamaan tekoälyn osaksi arkea vaihe vaiheelta. Johdamme, koodaamme ja rakennamme analytiikkaa itse, kun se on paras tapa tuottaa arvoa. Joskus ratkaisu on koodia, joskus jotain muuta. Aina näkyvä, demottava tulos.',
       ctaSecondary: 'Katso esimerkkejä',
     },
     skills: {
       eyebrow: '// nykyosaaminen',
-      heading: 'Mitä tuon pöytään',
+      heading: 'Mitä tuomme pöytään',
       intro:
         'Tavoite on aina arvontuotto — joskus se vaatii ohjelmointia, joskus jotain muuta. Tärkeintä on näkyvä tulos, jota voidaan demota asiakkaalle säännöllisesti.',
       items: [
@@ -280,7 +282,7 @@ export const content: Record<Locale, Content> = {
           tag: '01',
           title: 'AI-sparraus tiimeille & organisaatioille',
           description:
-            'Vien AI:n käyttöönoton ja jalkautuksen läpi vaiheittain — pilotista arkikäyttöön koko organisaatiossa.',
+            'Viemme tekoälyn käyttöönoton läpi vaiheittain — pilotista arkikäyttöön koko organisaatiossa.',
         },
         {
           tag: '02',
@@ -306,7 +308,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// esimerkkejä',
       heading: 'Näytteitä tekemisestä',
       intro:
-        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennan ratkaisuja asiakkaille.',
+        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennamme ratkaisuja asiakkaille.',
       badge: 'AI-kehitetty',
       linkLabel: 'Avaa sivusto →',
       items: [
@@ -341,6 +343,7 @@ export const content: Record<Locale, Content> = {
       backToBlog: '← Kaikki lokit',
       readingTime: 'min lukuaika',
       length: 'Lukuaika',
+      author: 'Kirjoittaja',
       index: 'Sisältö',
       published: 'Julkaistu',
       progress: 'Luettu',

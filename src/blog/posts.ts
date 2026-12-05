@@ -21,6 +21,8 @@ export type Post = {
   number: number
   date: string // YYYY-MM-DD
   readingMinutes: number
+  /** Blog posts are personal: written by a named person, published by Steel Labs */
+  author: string
   tags: string[]
   /** Share image under public/, 1200x630 */
   image: Record<Locale, string>
@@ -32,8 +34,9 @@ export const posts: Post[] = [
     id: 'energy-monitoring',
     number: 1,
     date: '2026-12-04',
-    readingMinutes: 7,
-    tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Linux'],
+    readingMinutes: 10,
+    author: 'Tapio Teräs',
+    tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Tuya', 'Linux'],
     image: {
       fi: 'blog/energiaseuranta-fi.png',
       en: 'blog/energiaseuranta-en.png',

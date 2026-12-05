@@ -15,6 +15,7 @@ export const energySections: Record<Locale, PostSection[]> = {
     { id: 'arkkitehtuuri', label: 'Arkkitehtuuri' },
     { id: 'akku', label: 'Läppäri palvelimena' },
     { id: 'data', label: 'Data ja näkymät' },
+    { id: 'led', label: 'LED-nauha ja Tuya' },
     { id: 'verkko', label: 'Nettikatkojen jäljillä' },
     { id: 'tietoturva', label: 'Tietoturva' },
     { id: 'opit', label: 'Opit' },
@@ -25,6 +26,7 @@ export const energySections: Record<Locale, PostSection[]> = {
     { id: 'architecture', label: 'Architecture' },
     { id: 'battery', label: 'A laptop as a server' },
     { id: 'data', label: 'Data and dashboards' },
+    { id: 'led', label: 'LED strip and Tuya' },
     { id: 'network', label: 'Chasing outages' },
     { id: 'security', label: 'Security' },
     { id: 'lessons', label: 'Lessons' },
@@ -45,6 +47,17 @@ function Figure({ locale, caption }: { locale: Locale; caption: string }) {
           {locale === 'fi' ? 'Avaa kuva täysikokoisena ↗' : 'Open full-size image ↗'}
         </a>
       </figcaption>
+    </figure>
+  )
+}
+
+/** A redacted Grafana screenshot (values, axes and legends blurred on purpose). */
+function Shot({ file, caption, w = 1600, h = 600 }: { file: string; caption: string; w?: number; h?: number }) {
+  const { route } = useLanguage()
+  return (
+    <figure className="post-figure post-shot">
+      <img src={assetHref(route, `blog/${file}`)} alt={caption} width={w} height={h} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
     </figure>
   )
 }
@@ -187,9 +200,89 @@ export function EnergyPostFi() {
         <li>vaihevirrat, ja puhelimeen tulee hälytys, jos pääsulakkeet ovat koetuksella,</li>
         <li>omat muistiinpanot kaavioissa: esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.</li>
       </ul>
+      <Shot
+        file="grafana-teho.webp"
+        w={1180}
+        h={700}
+        caption="Kuva 2. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella."
+      />
+      <Shot
+        file="grafana-hinta.webp"
+        w={1060}
+        caption="Kuva 3. Pörssisähkön hinta verrattuna kiinteään hintaan (oranssi katkoviiva) viikon ajalta. Luvut sumennettu."
+      />
       <p>
         Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka
         näyttää…", ja hetken päästä se on valmis.
+      </p>
+
+      <h2 id="led">Marketin LED-nauha Home Assistantiin</h2>
+      <p>
+        Kun perusta toimi, halusin kokeilla jotain pientä ja konkreettista: marketista ostettua
+        LED-valonauhaa. Sitä ohjattiin Bluetoothilla valmistajan omalla sovelluksella, ja halusin
+        sen Home Assistantin hallintaan. Nauha on palvelimen vieressä, joten koneen oma Bluetooth
+        riitti hyvin.
+      </p>
+      <p>
+        Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksiä kuin mikään
+        muu osa projektia. Nauha käyttää Tuya-alustaa, ja Tuyan Bluetooth-laitteet salaavat
+        liikenteensä. Home Assistantin Tuya BLE -lisäosa ohjaa nauhaa paikallisesti, mutta se
+        tarvitsee laitteen salausavaimen. Avain haetaan kerran Tuyan pilvestä. Matkalla tuli vastaan
+        nämä esteet:
+      </p>
+      <ul>
+        <li>
+          <strong>Docker ja Bluetooth.</strong> Kontissa pyörivä Home Assistant ei aluksi saanut
+          yhteyttä koneen Bluetoothiin. Syy oli Dockerin oletusarvoinen AppArmor-profiili, joka
+          esti yhteyden Bluetooth-palveluun. Kontti tarvitsi lisäksi oikeudet verkkoliitäntöjen
+          hallintaan.
+        </li>
+        <li>
+          <strong>Tuyan kehittäjätili.</strong> Salausavaimen hakemiseen tarvitaan Tuyan
+          IoT-kehittäjäportaaliin oma pilviprojekti, oikea datakeskus (Keski-Eurooppa) ja muutama
+          rajapintapalvelu käyttöön. Ensimmäinen yritys kaatui virheeseen 1114: projektilta
+          puuttuivat rajapintaoikeudet.
+        </li>
+        <li>
+          <strong>Väärä sovellus.</strong> Seuraavaksi tuli virhe 2401, "väärä käyttäjätunnus tai
+          salasana", vaikka tunnukset olivat oikein. Syy selvisi lopulta: Nedisin SmartLife-sovellus
+          on Tuyan valkoisen leiman versio, eikä sen tili kelpaa Tuyan kehittäjäportaaliin. Myös
+          valtuutuksen QR-koodi vanheni, kun sen skannasi väärällä sovelluksella.
+        </li>
+        <li>
+          <strong>Laite uudelleen pilveen.</strong> Ratkaisu oli asentaa Tuyan oma Smart Life
+          -sovellus, liittää nauha siihen uudelleen ja yhdistää sovellustili kehittäjäprojektiin.
+          Sen jälkeen Home Assistant löysi nauhan ja haki avaimen.
+        </li>
+      </ul>
+      <p>
+        Hyvä uutinen on, että pilveä tarvitaan vain kerran. Avain tallentuu Home Assistantiin, ja
+        sen jälkeen nauhaa ohjataan kokonaan paikallisesti. Kehittäjäportaalin kokeilujakso on
+        maksuton, eikä sen päättyminen vaikuta ohjaukseen.
+      </p>
+      <p>
+        Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja
+        sammuu illalla. Grafanassa näkyy samalla aikajanalla auringonlaskut ja -nousut sekä nauhan
+        tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
+      </p>
+      <Shot
+        file="grafana-led.webp"
+        caption="Kuva 4. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu."
+      />
+      <p>
+        Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen
+        juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovelma kuormitti
+        järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi
+        jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti
+        ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20
+        sekunnissa.
+      </p>
+      <p>
+        Matkalla sattui myös kömmähdys. Claude kirjoitti siivousskriptin poistamaan
+        epäonnistuneen asennusyrityksen jäänteet, mutta skripti poisti Home Assistantin
+        laiterekisteristä myös kahdeksan muuta laitetta. Ne palautettiin varmuuskopiosta
+        muutamassa minuutissa. Opetus on vanha mutta pätee yhä: tekoäly tekee virheitä siinä missä
+        ihminenkin, joten varmuuskopiot kannattaa pitää kunnossa.
       </p>
 
       <h2 id="verkko">Nettikatkojen jäljillä</h2>
@@ -205,6 +298,10 @@ export function EnergyPostFi() {
         Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot.
         He löysivät vian, ja mediamuuntimen vaihdolle on sovittu aika.
       </p>
+      <Shot
+        file="grafana-katkot.webp"
+        caption="Kuva 5. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu."
+      />
       <p>Data voitti mutun. Jatko-osassa nähdään, tasaantuuko käyrä vaihdon jälkeen.</p>
 
       <h2 id="tietoturva">Tietoturva</h2>
@@ -387,9 +484,85 @@ export function EnergyPostEn() {
         <li>phase currents, with phone alerts if the main fuses are getting stressed,</li>
         <li>my own notes on the graphs, so the effect of, say, sealing work shows right in the curve.</li>
       </ul>
+      <Shot
+        file="grafana-teho.webp"
+        w={1180}
+        h={700}
+        caption="Figure 2. Power per phase and outdoor temperature (dashed) over three days. Values, axes and legends are blurred on purpose."
+      />
+      <Shot
+        file="grafana-hinta.webp"
+        w={1060}
+        caption="Figure 3. Spot price versus a fixed price (orange dashed line) over a week. Values blurred."
+      />
       <p>
         Best of all, a new view is one prompt away: "add a panel that shows…" and a moment later
         it's there.
+      </p>
+
+      <h2 id="led">A supermarket LED strip in Home Assistant</h2>
+      <p>
+        Once the foundation worked, I wanted to try something small and concrete: an LED strip
+        from the supermarket. It was controlled over Bluetooth with the manufacturer's app, and I
+        wanted it in Home Assistant instead. The strip sits right next to the server, so the
+        machine's own Bluetooth was enough.
+      </p>
+      <p>
+        Simple idea, but it took more trial and error than any other part of the project. The
+        strip runs on the Tuya platform, and Tuya's Bluetooth devices encrypt their traffic. Home
+        Assistant's Tuya BLE add-on controls the strip locally, but it needs the device's
+        encryption key, which has to be fetched once from Tuya's cloud. These were the obstacles
+        along the way:
+      </p>
+      <ul>
+        <li>
+          <strong>Docker and Bluetooth.</strong> Home Assistant in its container couldn't reach the
+          machine's Bluetooth at first. Docker's default AppArmor profile blocked the connection to
+          the Bluetooth service, and the container also needed rights to manage network interfaces.
+        </li>
+        <li>
+          <strong>A Tuya developer account.</strong> Fetching the key requires a cloud project in
+          Tuya's IoT developer portal, the right data center (Central Europe) and a few API services
+          enabled. The first attempt failed with error 1114: the project was missing API permissions.
+        </li>
+        <li>
+          <strong>The wrong app.</strong> Next came error 2401, "wrong username or password", even
+          though the credentials were right. It turned out the Nedis SmartLife app is a white-label
+          version of Tuya, and its account doesn't work with Tuya's developer portal. The
+          authorization QR code also expired when scanned with the wrong app.
+        </li>
+        <li>
+          <strong>Re-pairing to the cloud.</strong> The fix was to install Tuya's own Smart Life app,
+          pair the strip again, and link that app account to the developer project. After that,
+          Home Assistant found the strip and fetched the key.
+        </li>
+      </ul>
+      <p>
+        The good news: the cloud is only needed once. The key is stored in Home Assistant, and from
+        then on the strip is controlled fully locally. The developer portal trial is free, and its
+        expiry doesn't affect control.
+      </p>
+      <p>
+        Now the strip turns on automatically at sunset with a chosen color and brightness and turns
+        off in the evening. Grafana shows sunsets, sunrises and the strip's states on one timeline,
+        and a log shows when the light was switched by schedule and when by hand.
+      </p>
+      <Shot
+        file="grafana-led.webp"
+        caption="Figure 4. When the LED strip was on (orange areas) and the sun's elevation over a week. Values blurred."
+      />
+      <p>
+        One problem remained: the strip occasionally dropped offline. The root cause was in a
+        surprising place. The desktop Bluetooth applet overloaded the system bus until the
+        machine's Bluetooth service crashed, leaving the connection to the strip stuck. Restarting
+        Home Assistant alone didn't help; the stuck link had to be cut first. Now an automation
+        does both, and the strip is back in about 20 seconds.
+      </p>
+      <p>
+        There was a slip-up along the way too. Claude wrote a cleanup script to remove leftovers
+        from a failed setup attempt, but it also removed eight other devices from Home Assistant's
+        device registry. They were restored from a backup in a few minutes. An old lesson that
+        still holds: AI makes mistakes just like people do, so keep your backups in shape.
       </p>
 
       <h2 id="network">Chasing outages</h2>
@@ -405,6 +578,10 @@ export function EnergyPostEn() {
         vague "the internet drops sometimes", they had timestamps and durations. They identified
         the fault, and a media converter swap is booked.
       </p>
+      <Shot
+        file="grafana-katkot.webp"
+        caption="Figure 5. Connection drops per hour over two weeks: the kind of view that made the problem undeniable. Values blurred."
+      />
       <p>Data beat gut feeling. A follow-up will show whether the curve cleans up after the swap.</p>
 
       <h2 id="security">Security</h2>

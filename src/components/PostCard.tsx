@@ -13,7 +13,7 @@ export default function PostCard({ post }: { post: Post }) {
       <span className="post-card-log">
         LOG-{String(post.number).padStart(3, '0')}
         <span className="post-card-date">
-          {formatDate(post.date, locale)} · {post.readingMinutes} {t.blog.readingTime}
+          {post.author} · {formatDate(post.date, locale)} · {post.readingMinutes} {t.blog.readingTime}
         </span>
       </span>
       <h3>{tr.title}</h3>

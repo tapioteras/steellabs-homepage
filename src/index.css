@@ -1302,3 +1302,10 @@ a {
   color: var(--cyan);
   white-space: nowrap;
 }
+
+.post-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(0, 255, 242, 0.25);
+}

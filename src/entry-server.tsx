@@ -120,7 +120,7 @@ function structuredData(route: Route): string {
       dateModified: post.date,
       inLanguage: route.locale,
       keywords: post.tags.join(', '),
-      author: { '@id': ORG_ID },
+      author: { '@type': 'Person', name: post.author, worksFor: { '@id': ORG_ID } },
       publisher: { '@id': ORG_ID },
     })
   } else {
@@ -172,6 +172,8 @@ export function head(route: Route): string {
     const post = postById(route.postId)
     lines.push(
       `<meta property="article:published_time" content="${post.date}" />`,
+      `<meta property="article:author" content="${esc(post.author)}" />`,
+      `<meta name="author" content="${esc(post.author)}" />`,
       ...post.tags.map((tag) => `<meta property="article:tag" content="${esc(tag)}" />`),
     )
   }
