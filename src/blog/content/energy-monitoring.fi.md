@@ -1,7 +1,7 @@
 ---
 slug: vanha-mac-energiaseuranta
 title: Kodin automaatio vanhalla työläppärillä
-description: Vanha Intel-Mac on lojunut toimettomana kaapin perällä useita vuosia siitä asti, kun siirryin Apple Silicon -Maciin. Olen monesti ajatellut, että koneessa on vielä potkua vaikka mihin, mutta ruuhkavuosien keskellä aikaa tai motivaatiota kotiautomaatioprojektin aloittamiseen ei ole löytynyt. Kerron, miten sain homman hoidettua tekoälyn avulla käytännössä muutaman tunnin panostuksella.
+description: Vanha Intel-Mac oli lojunut toimettomana kaapin perällä vuosia siitä asti, kun siirryin Apple Silicon -Maciin. Olin monesti ajatellut, että koneessa on vielä potkua vaikka mihin, mutta ruuhkavuosien keskellä aika ja motivaatio kotiautomaatioprojektiin eivät riittäneet. Kerron, miten sain homman hoidettua tekoälyn avulla käytännössä muutaman tunnin panostuksella.
 ---
 
 ::goals Mitä lähdin tavoittelemaan?
@@ -33,7 +33,7 @@ Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-
 
 ## Arkkitehtuuri {#arkkitehtuuri}
 
-Kokonaisuus pääpiirteissään tällä hetkellä:
+Kokonaisuus näyttää tällä hetkellä pääpiirteissään tältä:
 
 ::diagram Kuva 2. Sähkömittarin tiedot kulkevat HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille. Sieltä ne tallentuvat InfluxDB:hen ja näkyvät Grafanassa. Etäyhteys kulkee aina VPN:n kautta.
 
@@ -54,11 +54,9 @@ Kannettava on ensivaikutelman perusteella yllättävän hyvä kotipalvelin minun
 
 - **Kansi kiinni, kone päällä.** Kone ei saa mennä lepotilaan, kun kannen sulkee.
 - **Virransäästö.** Tarpeettomat osat, kuten erillinen näytönohjain, ovat säästötilassa.
-- **Akun hoito.** Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi jopa turvota. Siksi Claude asensi `applesmc-next`-moduulin. Se on DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone käynnistyy. Aion vielä rakentaa Claudelle jonkinlaisen kuntotarkistuksen, jotta pysyn kartalla akun tilasta.
+- **Akun hoito.** Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi jopa turvota. Siksi Claude asensi `applesmc-next`-moduulin. Se on DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone käynnistyy. Seuraavaksi aion pyytää Claudea rakentamaan akulle kuntoseurannan, jotta pysyn kartalla sen tilasta.
 
-Plussana palvelin selviää lyhyistä sähkökatkoista, koska akku pitää sen käynnissä.
-
-::quote Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin koskaan.
+::quote Kaapissa lojunut eläköitynyt työläppäri tekee nyt hyödyllisempää työtä kuin aikoihin.
 
 ## Data ja näkymät {#data}
 
@@ -66,12 +64,12 @@ Minulla on tällä hetkellä kiinteähintainen sähkösopimus. Lisäsin Grafana-
 
 - miten kulutus vaihtelee pörssisähkön hinnan ja ulkolämpötilan mukaan,
 - mitkä kuormat toistuvat: lämmityslaitteet jättävät vaihetietoihin selvän sormenjäljen,
-- vaihevirrat: Home Assistant lähettää puhelimeen push-ilmoituksen, jos pääsulakkeet ovat koetuksella. Ilmoituksen pitäisi tulla perille, vaikka palvelin on kotiverkossa (varmistus on vielä työn alla),
-- omat muistiinpanot kaavioissa: esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.
+- vaihevirrat: Home Assistant lähettää puhelimeen push-ilmoituksen, jos pääsulakkeet ovat koetuksella (sitä, tuleeko ilmoitus perille myös kodin ulkopuolella, testaan vielä),
+- omat merkinnät kaavioissa: esimerkiksi alapohjan eristyksen vaikutus näkyy suoraan käyrissä.
 
 ::shot grafana-teho.webp 1180x700 Kuva 3. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella.
 
-::shot grafana-kertynyt.webp 1350x650 Kuva 4. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Keltainen pystypalkki on oma merkintäni aikasarjassa: silloin eristin talon alapohjan talven ajaksi. Halusin merkinnän kaikkiin visualisointeihin, jotta näen eristyksen vaikutuksen sähkönkulutukseen eri paneeleissa. Luvut ja päivämäärät sumennettu.
+::shot grafana-kertynyt.webp 1350x650 Kuva 4. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Keltainen pystypalkki on oma merkintäni aikasarjassa: silloin eristin talon alapohjan talven ajaksi. Halusin merkinnän kaikkiin visualisointeihin, jotta näen eristyksen vaikutuksen sähkönkulutukseen eri paneeleissa. Luvut ja päivämäärät on sumennettu.
 
 Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka näyttää…", ja hetken päästä se on valmis.
 
@@ -90,23 +88,23 @@ Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksi
 
 Hyvä uutinen on, että pilveä tarvitaan vain kerran. Avain tallentuu Home Assistantiin, ja sen jälkeen nauhaa ohjataan kokonaan paikallisesti. Kehittäjäportaalin kokeilujakso on maksuton, eikä sen päättyminen vaikuta ohjaukseen.
 
-Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla, jos niin haluan. Grafanassa näkyy samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
+Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla, jos niin haluan. Grafanassa näkyvät samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
 
-::shot grafana-led-ohjaus.webp 1400x315 Kuva 6. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot sumennettu.
+::shot grafana-led-ohjaus.webp 1400x315 Kuva 6. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot on sumennettu.
 
-::shot grafana-led.webp 1600x600 Kuva 7. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu.
+::shot grafana-led.webp 1600x600 Kuva 7. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut on sumennettu.
 
-Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovellus kuormitti järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20 sekunnissa. Yhteys elpyy nyt automaattisesti, ja sen voi korjata myös napin painalluksella suoraan Grafanasta.
+Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovellus kuormitti järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20 sekunnissa. Yhteyden voi korjata myös napin painalluksella suoraan Grafanasta.
 
 ## Nettikatkojen jäljillä {#verkko}
 
-Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleissä oli välillä muutaman sekunnin viivepiikkejä. Pyysin Claudea tekemään Grafanaan dashboardin, joka visualisoi yhteyskatkoja. Palvelu kerää katkoista tietoa palvelimelle ja kertoo, onko vika kotiverkossa vai internetyhteydessä.
+Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleissä oli välillä muutaman sekunnin viivepiikkejä. Pyysin Claudea tekemään verkkovahdin ja Grafanaan näkymän, joka visualisoi yhteyskatkoja. Verkkovahti kerää katkoista tietoa palvelimelle ja kertoo, onko vika kotiverkossa vai internetyhteydessä.
 
 Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on nyt sovittu vaihtoaika.
 
-::shot grafana-katkot.webp 1600x600 Kuva 8. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
+::shot grafana-katkot.webp 1600x600 Kuva 8. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut on sumennettu.
 
-::quote CSV-tiedosto kellonaikoineen sai aikaan sen, mihin valittaminen puhelinjonossa ei pystynyt.
+::quote Palvelimeni keräämä data nettikatkoista säästi aikaa ja rahaa – todennäköisesti myös operaattorilta.
 
 ## Tietoturva {#tietoturva}
 
@@ -115,7 +113,7 @@ Kotipalvelin, joka tietää sähkönkulutuksen minuutin tarkkuudella, kertoo pal
 - internetiin ei ole avattu yhtään porttia, vaan etäyhteys kulkee vain VPN:n kautta,
 - tietokantaan pääsee vain palvelimelta itseltään, ei edes kotiverkosta,
 - tunnukset ja avaimet ovat omassa tiedostossaan, eivät koodissa,
-- integraatioilla on vain tarvittavat oikeudet. Esimerkiksi verkon tiedot luetaan tunnuksella, jolla voi vain lukea.
+- integraatioilla on vain tarvittavat oikeudet: esimerkiksi verkon tiedot luetaan tunnuksella, jolla voi vain lukea.
 
 Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirteissään, enkä kerro osoitteita, verkkojen nimiä tai yksityiskohtia kodistani.
 
@@ -124,6 +122,7 @@ Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirt
 - **Kokemus on tekoälyn kanssa entistä arvokkaampaa.** Minä olin arkkitehti ja tuoteomistaja, Claude toteuttaja. Vuosien kokemus ohjelmistoalalta eri rooleissa on edelleen hyödyksi: tiedän, mitä pyytää, ja huomaan, kun tulos ei ole riittävän hyvä. Tiedän, mitä teknisiä kokonaisuuksia haluan tehdä, ja osaan jäsentää työn tekoälylle järkeviksi kokonaisuuksiksi.
 - **Pienet palat rinnakkain.** Kun tehtävät on rajattu selkeästi ja jokaisella on oma tmux-ikkuna, työ sujuu paremmin kuin yhdellä jättipyynnöllä. Aloitan myös uuden keskustelun herkästi, ettei konteksti pääse paisumaan.
 - **Data muuttaa keskustelun.** CSV-tiedosto kellonaikoineen sai aikaan sen, mihin valittaminen puhelinjonossa ei pystynyt.
-- **Vanha kone kelpaa.** Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin koskaan.
+- **Fokus pysyy ongelmassa.** Tekoäly löytää työkalut asioiden hoitamiseen, joten pystyin keskittymään itse ongelman ratkaisemiseen. En jäänyt pitkiksi ajoiksi selvittämään ratkaisun kannalta epäolennaisia yksityiskohtia.
+- **Vanha kone kelpaa.** Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin aikoihin.
 
-Tämä oli vapaa-ajan harrasteprojekti, jonka sain vuosien lykkäämisen jälkeen vihdoin tehtyä tekoälyn avulla käytännössä tunneissa. Samalla se avasi minulle uuden maailman: kotiautomaation ja omien tietojen käsittelyn paikallisesti. Tekoälyavusteisen kehittämisen opit olen kuitenkin saanut töistä, missä sujuvoitamme tiimin kanssa jatkuvasti kehitystiimin arkea vastaavanlaisilla automaatioilla.
+Tämä oli vapaa-ajan harrasteprojekti, jonka sain vuosien lykkäämisen jälkeen vihdoin tehtyä tekoälyn avulla käytännössä tunneissa. Samalla se avasi minulle uuden maailman: kotiautomaation ja omien tietojen käsittelyn paikallisesti. Tekoälyavusteisen kehittämisen opit olen kuitenkin saanut töistä, missä sujuvoitamme tiimin kanssa jatkuvasti kehittäjien arkea vastaavanlaisilla automaatioilla.
