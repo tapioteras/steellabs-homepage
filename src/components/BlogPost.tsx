@@ -1,8 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatDate, postById } from '../blog/posts'
+import { serializeBody, serializePost } from '../blog/markdown'
+import PostBody from '../blog/PostBody'
 import { absoluteUrl, relativeHref } from '../routes'
 import ShareButtons from './ShareButtons'
+
+/** The on-page editor exists only in `npm run dev`; it is compiled out of the build. */
+const EDITABLE = import.meta.env.DEV
+
+const EDIT_TEXT = {
+  fi: { edit: 'Muokkaa', save: 'Tallenna', cancel: 'Peruuta', saving: 'Tallennetaan…', saved: 'Tallennettu', failed: 'Tallennus epäonnistui', description: 'Kuvaus (hakukoneet ja linkkien esikatselu)', hint: 'Ctrl+S tallentaa, Esc peruuttaa, Ctrl+B lihavoi. Kuvatekstit muokataan Markdown-tiedostossa.' },
+  en: { edit: 'Edit', save: 'Save', cancel: 'Cancel', saving: 'Saving…', saved: 'Saved', failed: 'Saving failed', description: 'Description (search engines and link previews)', hint: 'Ctrl+S saves, Esc cancels, Ctrl+B bolds. Figure captions are edited in the Markdown file.' },
+}
 
 // A single post, laid out like an old-school sci-fi data log reader: a
 // bevelled steel console with a title bar, a chapter index on the left, the
@@ -47,16 +57,88 @@ export default function BlogPost({ postId }: { postId: string }) {
     }
   }, [tr])
 
-  const Body = tr.Body
+  // ---- dev-mode editor: edit the text in place, save it back to Markdown ----
+  const et = EDIT_TEXT[locale]
+  const [editing, setEditing] = useState(false)
+  const [status, setStatus] = useState('')
+  // bumping the key remounts the text, discarding the browser's edits
+  const [version, setVersion] = useState(0)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const descRef = useRef<HTMLParagraphElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
+
+  const cancel = () => {
+    setEditing(false)
+    setVersion((v) => v + 1)
+    setStatus('')
+  }
+
+  const save = async () => {
+    if (!bodyRef.current || !titleRef.current) return
+    const markdown = serializePost(
+      {
+        slug: tr.slug,
+        title: titleRef.current.innerText,
+        description: descRef.current?.innerText ?? tr.description,
+      },
+      serializeBody(bodyRef.current),
+    )
+    setStatus(et.saving)
+    try {
+      const res = await fetch('/__blog/save', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-blog-editor': '1' },
+        body: JSON.stringify({ file: tr.file, content: markdown }),
+      })
+      if (!res.ok) throw new Error(await res.text())
+      setStatus(et.saved)
+      setEditing(false)
+      setVersion((v) => v + 1)
+    } catch (err) {
+      setStatus(`${et.failed}: ${err instanceof Error ? err.message : err}`)
+    }
+  }
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!editing) return
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault()
+      void save()
+    } else if (e.key === 'Escape') {
+      cancel()
+    }
+  }
+
+  // paste as plain text, so no foreign markup ends up in the Markdown
+  const onPaste = (e: ClipboardEvent) => {
+    if (!editing) return
+    e.preventDefault()
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain'))
+  }
+
+  const editable = EDITABLE && editing
 
   return (
-    <article className="reader">
+    <article className={editable ? 'reader is-editing' : 'reader'} onKeyDown={onKeyDown} onPaste={onPaste}>
       <div className="reader-frame">
         <div className="reader-titlebar">
           <span className="reader-led" aria-hidden="true" />
           <span className="reader-logid">{logId}</span>
           <span className="reader-titlebar-sep" aria-hidden="true">//</span>
           <span className="reader-titlebar-label">{t.blog.eyebrow.replace('// ', '')}</span>
+          {EDITABLE && (
+            <span className="reader-edit">
+              {status && <span className="reader-edit-status">{status}</span>}
+              {editing ? (
+                <>
+                  <button type="button" onClick={cancel}>{et.cancel}</button>
+                  <button type="button" className="is-primary" onClick={() => void save()}>{et.save}</button>
+                </>
+              ) : (
+                <button type="button" onClick={() => { setStatus(''); setEditing(true) }}>{et.edit}</button>
+              )}
+            </span>
+          )}
           <a className="reader-back" href={relativeHref(route, { page: 'blog', locale })}>
             {t.blog.backToBlog}
           </a>
@@ -98,16 +180,34 @@ export default function BlogPost({ postId }: { postId: string }) {
           </aside>
 
           <div className="reader-screen" ref={screenRef}>
-            <header className="post-header">
+            <header className="post-header" key={`h${version}`}>
               <span className="section-eyebrow">
                 {logId} · {post.author} · {formatDate(post.date, locale)}
               </span>
-              <h1 className="post-title">{tr.title}</h1>
+              <h1 className="post-title" ref={titleRef} contentEditable={editable} suppressContentEditableWarning>
+                {tr.title}
+              </h1>
+              {editable && (
+                <label className="post-desc-edit">
+                  <span>{et.description}</span>
+                  <p ref={descRef} contentEditable suppressContentEditableWarning>
+                    {tr.description}
+                  </p>
+                  <span className="post-edit-hint">{et.hint}</span>
+                </label>
+              )}
               <ShareButtons url={url} title={tr.title} id={post.id} />
             </header>
 
-            <div className="post-body">
-              <Body />
+            <div
+              className="post-body"
+              key={`b${version}`}
+              ref={bodyRef}
+              contentEditable={editable}
+              suppressContentEditableWarning
+              spellCheck={editable}
+            >
+              <PostBody blocks={tr.blocks} />
             </div>
 
             <footer className="post-end">
@@ -124,8 +224,15 @@ export default function BlogPost({ postId }: { postId: string }) {
           </div>
         </div>
 
-        <div className="reader-status" aria-hidden="true">
+        <div className="reader-status" aria-hidden={!editable}>
           <span>{logId}</span>
+          {editable && (
+            <span className="reader-edit">
+              {status && <span className="reader-edit-status">{status}</span>}
+              <button type="button" onClick={cancel}>{et.cancel}</button>
+              <button type="button" className="is-primary" onClick={() => void save()}>{et.save}</button>
+            </span>
+          )}
           <span className="reader-progress">
             <span className="reader-progress-fill" style={{ width: `${progress}%` }} />
           </span>

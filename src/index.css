@@ -1309,3 +1309,74 @@ a {
   height: auto;
   border: 1px solid rgba(0, 255, 242, 0.25);
 }
+
+/* ---------- Dev-mode post editor (npm run dev only) ---------- */
+
+.reader-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.reader-edit + .reader-back {
+  margin-left: 1rem;
+}
+
+.reader-edit button {
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  background: rgba(255, 43, 214, 0.06);
+  border: 1px solid rgba(255, 43, 214, 0.5);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+
+.reader-edit button.is-primary {
+  color: #05050a;
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.reader-edit-status {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.reader.is-editing .post-title,
+.reader.is-editing .post-body,
+.post-desc-edit p {
+  outline: 1px dashed rgba(255, 43, 214, 0.6);
+  outline-offset: 6px;
+  caret-color: var(--magenta);
+}
+
+.reader.is-editing .post-body figure {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.post-desc-edit {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--magenta);
+  letter-spacing: 0.08em;
+}
+
+.post-desc-edit p {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.post-edit-hint {
+  color: var(--text-dim);
+  letter-spacing: 0;
+}

@@ -16,7 +16,7 @@ const app = (
 
 // Production pages are prerendered (scripts/prerender.mjs), so attach to the
 // existing markup; the dev server serves an empty root, so render from scratch.
-if (container.hasChildNodes()) {
+if (container.firstElementChild) {
   hydrateRoot(container, app)
 } else {
   createRoot(container).render(app)

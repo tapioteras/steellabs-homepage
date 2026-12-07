@@ -1,8 +1,10 @@
-// Blog posts. Each post has a Finnish and an English version; the body is a
-// React component (src/blog/*.tsx) so it can contain figures like diagrams.
-import type { ComponentType } from 'react'
+// Blog posts. Each post has a Finnish and an English version; the text lives
+// in Markdown files under src/blog/content/ (see src/blog/markdown.tsx for the
+// format). In `npm run dev` the text can also be edited directly on the page.
 import type { Locale } from '../i18n/content'
-import { EnergyPostEn, EnergyPostFi, energySections } from './EnergyPost'
+import { parsePost, type Block } from './markdown'
+import energyFi from './content/energy-monitoring.fi.md?raw'
+import energyEn from './content/energy-monitoring.en.md?raw'
 
 export type PostSection = { id: string; label: string }
 
@@ -10,9 +12,11 @@ export type PostTranslation = {
   slug: string
   title: string
   description: string
-  /** Chapters, shown in the reader's index column; ids match <h2 id> in the body. */
+  /** Chapters, shown in the reader's index column (the body's ## headings). */
   sections: PostSection[]
-  Body: ComponentType
+  blocks: Block[]
+  /** Source file under src/blog/content/, written by the dev-mode editor */
+  file: string
 }
 
 export type Post = {
@@ -29,6 +33,16 @@ export type Post = {
   i18n: Record<Locale, PostTranslation>
 }
 
+function translation(source: string, file: string): PostTranslation {
+  const { meta, blocks } = parsePost(source)
+  if (!meta.slug || !meta.title) throw new Error(`${file}: front matter needs slug and title`)
+  const sections: PostSection[] = []
+  for (const block of blocks) {
+    if (block.type === 'h2') sections.push({ id: block.id, label: block.label ?? block.text })
+  }
+  return { slug: meta.slug, title: meta.title, description: meta.description ?? '', sections, blocks, file }
+}
+
 export const posts: Post[] = [
   {
     id: 'energy-monitoring',
@@ -42,22 +56,8 @@ export const posts: Post[] = [
       en: 'blog/energiaseuranta-en.png',
     },
     i18n: {
-      fi: {
-        slug: 'vanha-mac-energiaseuranta',
-        title: 'Vanha Mac kaapin perältä: oma energia- ja verkkoseuranta tekoälyn kanssa',
-        description:
-          'Kaapista löytynyt Intel-Mac muuttui kotipalvelimeksi, joka seuraa sähkönkulutusta ja nettikatkoja. Rakensin kaiken Clauden avulla kirjoittamatta itse riviäkään koodia.',
-        sections: energySections.fi,
-        Body: EnergyPostFi,
-      },
-      en: {
-        slug: 'old-mac-home-energy-monitoring',
-        title: 'An old Mac from the back of the closet: home energy and network monitoring with AI',
-        description:
-          'How a forgotten Intel Mac became a home server that tracks electricity use and internet outages – built entirely by prompting Claude.',
-        sections: energySections.en,
-        Body: EnergyPostEn,
-      },
+      fi: translation(energyFi, 'energy-monitoring.fi.md'),
+      en: translation(energyEn, 'energy-monitoring.en.md'),
     },
   },
 ]
