@@ -54,7 +54,7 @@ export const posts: Post[] = [
     date: '2026-12-04',
     readingMinutes: 10,
     author: 'Tapio Teräs',
-    authorRole: 'Lead Full-Stack Developer, Founder',
+    authorRole: 'Founder, Lead Full-Stack Developer',
     authorImage: 'blog/tapio-teras.webp',
     tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Tuya', 'Linux'],
     image: {
