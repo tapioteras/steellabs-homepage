@@ -178,12 +178,12 @@ export const content: Record<Locale, Content> = {
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
-          description: 'Working hours tracking and management, built using AI tooling.',
+          description: 'Working hours tracking and management, built using AI tooling. We use it ourselves for our own time tracking.',
         },
         {
           name: 'steel-balance.steellabs.io',
           url: 'https://steel-balance.steellabs.io/',
-          description: 'A fast-paced balance game, AI-built.',
+          description: 'A small game experiment: a Unity project ported to run on native canvas.',
         },
       ],
     },
@@ -305,12 +305,12 @@ export const content: Record<Locale, Content> = {
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
-          description: 'Työaikojen seuranta ja hallinta, rakennettu AI-työkaluja hyödyntäen.',
+          description: 'Työaikojen seuranta ja hallinta, rakennettu AI-työkaluja hyödyntäen. Käytämme ratkaisua itse omaan tuntikirjanpitoomme.',
         },
         {
           name: 'steel-balance.steellabs.io',
           url: 'https://steel-balance.steellabs.io/',
-          description: 'Nopeatempoinen tasapainopeli, AI-kehitetty.',
+          description: 'Pikkupelikokeilu: Unity-projekti portattuna pyörimään natiivilla canvasilla.',
         },
       ],
     },
