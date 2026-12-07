@@ -96,7 +96,7 @@ function PostBody({ blocks }: { blocks: Block[] }) {
             )
           case 'shot':
             return (
-              <figure key={i} className="post-figure post-shot" data-md={figureSource(block)} contentEditable={false}>
+              <figure key={i} className={`post-figure post-shot${block.h > block.w * 0.75 ? ' is-photo' : ''}`} data-md={figureSource(block)} contentEditable={false}>
                 <img
                   src={assetHref(route, `blog/${block.file}`)}
                   alt={block.caption}

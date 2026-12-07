@@ -1310,6 +1310,18 @@ a {
   border: 1px solid rgba(0, 255, 242, 0.25);
 }
 
+/* Photos and other tall images: keep them from filling the whole screen */
+.post-shot.is-photo img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, 560px);
+  margin-inline: auto;
+}
+
+.post-shot.is-photo figcaption {
+  text-align: center;
+}
+
 /* ---------- Dev-mode post editor (npm run dev only) ---------- */
 
 .reader-edit {

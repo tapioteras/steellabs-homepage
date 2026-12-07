@@ -17,6 +17,8 @@ Lähtökohta oli tällainen:
 
 Tässä vaiheessa en ollut vielä käyttänyt tekoälyä, vaan halusin lähinnä luoda puitteet datan keräämiselle omalle palvelimelle. Varsinainen promptaustyö alkoi vasta tästä.
 
+::shot blogi-lappari.webp 1200x1050 Kuva 1. Palvelimeni: vanha työläppäri kansi kiinni telineessä ja laturissa. Tarrat ja logot on sumennettu.
+
 ## Työtapa: tmux ja Claude {#tyotapa}
 
 Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani tai jopa puhelimelta SSH-yhteyden Maciin ja avasin tmuxiin useita ikkunoita. Jokaisessa ikkunassa oli oma Claude-istunto ja oma tehtävä:
@@ -31,7 +33,7 @@ Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-
 
 Kokonaisuus pääpiirteissään tällä hetkellä:
 
-::diagram Kuva 1. Sähkömittarin tiedot kulkevat HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille. Sieltä ne tallentuvat InfluxDB:hen ja näkyvät Grafanassa. Etäyhteys kulkee aina VPN:n kautta.
+::diagram Kuva 2. Sähkömittarin tiedot kulkevat HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille. Sieltä ne tallentuvat InfluxDB:hen ja näkyvät Grafanassa. Etäyhteys kulkee aina VPN:n kautta.
 
 - **HomeWizard P1** lukee mittarin lukemat ja jakaa ne kotiverkossa oman rajapinnan kautta. Pilvipalvelua ei tarvita.
 - **Keräin** on pieni Python-palvelu. Se hakee mittarin lukemat 10 sekunnin välein ja lisäksi avointa dataa: säähavainnot ja pörssisähkön hinnan.
@@ -63,15 +65,17 @@ Minulla on tällä hetkellä kiinteähintainen sähkösopimus. Lisäsin Grafana-
 - vaihevirrat: Home Assistant lähettää puhelimeen push-ilmoituksen, jos pääsulakkeet ovat koetuksella. Ilmoituksen pitäisi tulla perille, vaikka palvelin on kotiverkossa (varmistus on vielä työn alla),
 - omat muistiinpanot kaavioissa: esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.
 
-::shot grafana-teho.webp 1180x700 Kuva 2. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella.
+::shot grafana-teho.webp 1180x700 Kuva 3. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella.
 
-::shot grafana-kertynyt.webp 1350x650 Kuva 3. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Keltainen pystypalkki on oma merkintäni aikasarjassa: silloin eristin talon alapohjan talven ajaksi. Halusin merkinnän kaikkiin visualisointeihin, jotta näen eristyksen vaikutuksen sähkönkulutukseen eri paneeleissa. Luvut ja päivämäärät sumennettu.
+::shot grafana-kertynyt.webp 1350x650 Kuva 4. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Keltainen pystypalkki on oma merkintäni aikasarjassa: silloin eristin talon alapohjan talven ajaksi. Halusin merkinnän kaikkiin visualisointeihin, jotta näen eristyksen vaikutuksen sähkönkulutukseen eri paneeleissa. Luvut ja päivämäärät sumennettu.
 
 Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka näyttää…", ja hetken päästä se on valmis.
 
 ## LED-valonauha Bluetoothilla Home Assistantiin {#led | LED-nauha ja Tuya}
 
 Nälkä kasvoi syödessä, ja halusin kokeilla vielä yhtä asiaa: yhdistää marketista ostetun LED-valonauhan Bluetoothilla palvelimeen, jotta voin ohjata sitä Home Assistantin kautta. Alun perin nauhaa ohjattiin valmistajan omalla sovelluksella. Nauha on palvelimen vieressä, joten koneen oma Bluetooth-kantama riitti hyvin.
+
+::shot blogi-led.webp 900x1125 Kuva 5. Marketista ostettu LED-nauha, jota ohjataan nyt Home Assistantista.
 
 Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksiä kuin mikään muu osa projektia. Selvisi, että nauha käyttää Tuya-alustaa, ja Tuyan Bluetooth-laitteet salaavat liikenteensä. Home Assistantin Tuya BLE -lisäosa ohjaa nauhaa paikallisesti, mutta se tarvitsee laitteen salausavaimen. Avain haetaan kerran Tuyan pilvestä. Matkalla tuli vastaan nämä esteet:
 
@@ -84,9 +88,9 @@ Hyvä uutinen on, että pilveä tarvitaan vain kerran. Avain tallentuu Home Assi
 
 Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla, jos niin haluan. Grafanassa näkyy samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
 
-::shot grafana-led-ohjaus.webp 1400x315 Kuva 4. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot sumennettu.
+::shot grafana-led-ohjaus.webp 1400x315 Kuva 6. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot sumennettu.
 
-::shot grafana-led.webp 1600x600 Kuva 5. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu.
+::shot grafana-led.webp 1600x600 Kuva 7. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu.
 
 Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovellus kuormitti järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20 sekunnissa. Yhteys elpyy nyt automaattisesti, ja sen voi korjata myös napin painalluksella suoraan Grafanasta.
 
@@ -96,7 +100,7 @@ Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleis
 
 Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on nyt sovittu vaihtoaika.
 
-::shot grafana-katkot.webp 1600x600 Kuva 6. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
+::shot grafana-katkot.webp 1600x600 Kuva 8. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
 
 ## Tietoturva {#tietoturva}
 
