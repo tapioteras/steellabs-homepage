@@ -76,7 +76,6 @@ export type Content = {
     index: string
     published: string
     progress: string
-    endOfLog: string
     ctaHeading: string
     ctaText: string
   }
@@ -204,7 +203,6 @@ export const content: Record<Locale, Content> = {
       index: 'Contents',
       published: 'Published',
       progress: 'Read',
-      endOfLog: '// end of post',
       ctaHeading: 'Questions, or need a hand?',
       ctaText: 'Drop me a message:',
     },
@@ -331,7 +329,6 @@ export const content: Record<Locale, Content> = {
       index: 'Sisältö',
       published: 'Julkaistu',
       progress: 'Luettu',
-      endOfLog: '// kirjoituksen loppu',
       ctaHeading: 'Heräsikö kysymyksiä tai tarvitsetko apua?',
       ctaText: 'Laittele viestiä:',
     },

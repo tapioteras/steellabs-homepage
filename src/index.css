@@ -1164,13 +1164,6 @@ a {
   gap: 1.5rem;
 }
 
-.post-end-mark {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--magenta);
-}
 
 .post-cta {
   display: grid;
@@ -1192,13 +1185,37 @@ a {
   gap: 1.1rem;
 }
 
+/* round frame: photo, thin inner ring, gap, dashed outer ring */
+.post-author-frame {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 43, 214, 0.7);
+}
+
+.post-author-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 242, 0.35);
+}
+
 .post-author-photo {
-  width: 96px;
-  height: 96px;
+  position: relative;
+  display: block;
+  width: 100px;
+  height: 100px;
   object-fit: cover;
   border-radius: 50%;
   border: 2px solid var(--cyan);
-  box-shadow: 0 0 18px rgba(0, 255, 242, 0.35);
+  box-shadow:
+    0 0 18px rgba(0, 255, 242, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4);
   background: var(--panel);
 }
 

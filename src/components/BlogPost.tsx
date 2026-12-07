@@ -207,8 +207,8 @@ export default function BlogPost({ postId }: { postId: string }) {
             </div>
 
             <footer className="post-end">
-              <span className="post-end-mark">{t.blog.endOfLog}</span>
               <div className="post-author">
+                <span className="post-author-frame">
                 <img
                   className="post-author-photo"
                   src={assetHref(route, post.authorImage)}
@@ -218,6 +218,7 @@ export default function BlogPost({ postId }: { postId: string }) {
                   loading="lazy"
                   decoding="async"
                 />
+                </span>
                 <div>
                   <p className="post-author-name">{post.author}</p>
                   <p className="post-author-role">{post.authorRole}</p>
