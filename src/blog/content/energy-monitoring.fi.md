@@ -5,7 +5,7 @@ description: Vanha Intel-Mac oli lojunut toimettomana kaapin perällä vuosia si
 ---
 
 ::goals Mitä lähdin tavoittelemaan?
-1. **Sähkönkulutus näkyviin.** Halusin paremman kuvan hiljattain ostamamme talon sähkönkulutuksesta, jotta voisin suunnitella esimerkiksi energiaremonttia.
+1. **Sähkönkulutus näkyviin.** Halusin paremman kuvan talon sähkönkulutuksesta, jotta voisin suunnitella esimerkiksi energiaremonttia.
 2. **Faktaa nettikatkoista.** Valokuituyhteys ei tuntunut toimivan kunnolla, vaan katkeili. Halusin ongelman juurisyystä faktaa keskustelun pohjaksi.
 
 ## Vanha läppäri hyötykäyttöön {#alku}
