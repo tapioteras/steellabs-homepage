@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { formatDate, postById } from '../blog/posts'
 import { serializeBody, serializePost } from '../blog/markdown'
 import PostBody from '../blog/PostBody'
-import { absoluteUrl, relativeHref } from '../routes'
+import { absoluteUrl, assetHref, relativeHref } from '../routes'
 import ShareButtons from './ShareButtons'
 
 /** The on-page editor exists only in `npm run dev`; it is compiled out of the build. */
@@ -208,6 +208,21 @@ export default function BlogPost({ postId }: { postId: string }) {
 
             <footer className="post-end">
               <span className="post-end-mark">{t.blog.endOfLog}</span>
+              <div className="post-author">
+                <img
+                  className="post-author-photo"
+                  src={assetHref(route, post.authorImage)}
+                  alt={post.author}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <p className="post-author-name">{post.author}</p>
+                  <p className="post-author-role">{post.authorRole}</p>
+                </div>
+              </div>
               <ShareButtons url={url} title={tr.title} id={post.id} />
               <div className="post-cta">
                 <h2>{t.blog.ctaHeading}</h2>

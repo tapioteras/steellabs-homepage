@@ -27,6 +27,10 @@ export type Post = {
   readingMinutes: number
   /** Blog posts are personal: written by a named person, published by Steel Labs */
   author: string
+  /** Author's job title, shown under the post */
+  authorRole: string
+  /** Square author photo under public/ */
+  authorImage: string
   tags: string[]
   /** Share image under public/, 1200x630 */
   image: Record<Locale, string>
@@ -50,6 +54,8 @@ export const posts: Post[] = [
     date: '2026-12-04',
     readingMinutes: 10,
     author: 'Tapio Teräs',
+    authorRole: 'Lead Full-Stack Developer, Founder',
+    authorImage: 'blog/tapio-teras.webp',
     tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Tuya', 'Linux'],
     image: {
       fi: 'blog/energiaseuranta-fi.png',

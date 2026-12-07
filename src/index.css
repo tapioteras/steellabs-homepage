@@ -1185,6 +1185,38 @@ a {
   font-size: 1.15rem;
 }
 
+/* author card under the post */
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.post-author-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 18px rgba(0, 255, 242, 0.35);
+  background: var(--panel);
+}
+
+.post-author-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.post-author-role {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
 /* status bar: sticks to the bottom of the viewport while reading */
 .reader-status {
   position: sticky;

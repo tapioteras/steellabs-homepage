@@ -120,7 +120,7 @@ function structuredData(route: Route): string {
       dateModified: post.date,
       inLanguage: route.locale,
       keywords: post.tags.join(', '),
-      author: { '@type': 'Person', name: post.author, worksFor: { '@id': ORG_ID } },
+      author: { '@type': 'Person', name: post.author, jobTitle: post.authorRole, image: `${SITE_URL}/${post.authorImage}`, worksFor: { '@id': ORG_ID } },
       publisher: { '@id': ORG_ID },
     })
   } else {
