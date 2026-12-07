@@ -70,6 +70,7 @@ export type Content = {
     readMore: string
     allPosts: string
     backToBlog: string
+    backHome: string
     readingTime: string
     length: string
     author: string
@@ -197,6 +198,7 @@ export const content: Record<Locale, Content> = {
       readMore: 'Read post →',
       allPosts: 'All posts →',
       backToBlog: '← All posts',
+      backHome: '← Home',
       readingTime: 'min read',
       length: 'Length',
       author: 'Author',
@@ -323,6 +325,7 @@ export const content: Record<Locale, Content> = {
       readMore: 'Lue kirjoitus →',
       allPosts: 'Kaikki kirjoitukset →',
       backToBlog: '← Kaikki kirjoitukset',
+      backHome: '← Etusivulle',
       readingTime: 'min lukuaika',
       length: 'Lukuaika',
       author: 'Kirjoittaja',

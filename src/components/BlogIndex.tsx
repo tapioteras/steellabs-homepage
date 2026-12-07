@@ -1,10 +1,10 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { posts } from '../blog/posts'
+import { listedPosts } from '../blog/posts'
 import PostCard from './PostCard'
 
 export default function BlogIndex() {
   const { t } = useLanguage()
-  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+  const sorted = [...listedPosts].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <section className="section blog-index">

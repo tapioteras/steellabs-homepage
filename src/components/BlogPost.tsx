@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatDate, postById } from '../blog/posts'
+import { blogIsPublic, formatDate, postById } from '../blog/posts'
 import { serializeBody, serializePost } from '../blog/markdown'
 import PostBody from '../blog/PostBody'
 import { absoluteUrl, assetHref, relativeHref } from '../routes'
@@ -91,6 +91,7 @@ export default function BlogPost({ postId }: { postId: string }) {
         slug: tr.slug,
         title: titleRef.current.innerText,
         description: descRef.current?.innerText ?? tr.description,
+        ...(tr.summary !== tr.description ? { summary: tr.summary } : {}),
       },
       serializeBody(bodyRef.current),
     )
@@ -147,8 +148,12 @@ export default function BlogPost({ postId }: { postId: string }) {
               )}
             </span>
           )}
-          <a className="reader-back" href={relativeHref(route, { page: 'blog', locale })}>
-            {t.blog.backToBlog}
+          {/* while the blog is unlisted its index is empty, so go back home instead */}
+          <a
+            className="reader-back"
+            href={relativeHref(route, blogIsPublic ? { page: 'blog', locale } : { page: 'home', locale })}
+          >
+            {blogIsPublic ? t.blog.backToBlog : t.blog.backHome}
           </a>
         </div>
 

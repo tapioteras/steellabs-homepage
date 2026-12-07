@@ -9,7 +9,7 @@
 // Links between pages are relative (see relativeHref), so the same build
 // works on steellabs.io and on the github.io subpath.
 import { LOCALES, type Locale } from './i18n/content'
-import { postById, posts } from './blog/posts'
+import { blogIsPublic, postById, posts } from './blog/posts'
 
 export const SITE_URL = 'https://steellabs.io'
 
@@ -37,6 +37,13 @@ export const ROUTES: Route[] = LOCALES.flatMap((locale): Route[] => [
   { page: 'blog', locale },
   ...posts.map((post): Route => ({ page: 'post', locale, postId: post.id })),
 ])
+
+/** Whether search engines may index the page and it belongs in the sitemap. */
+export function isIndexable(route: Route): boolean {
+  if (route.page === 'blog') return blogIsPublic
+  if (route.page === 'post') return !postById(route.postId).unlisted
+  return true
+}
 
 export function absoluteUrl(route: Route): string {
   return `${SITE_URL}/${routePath(route)}`

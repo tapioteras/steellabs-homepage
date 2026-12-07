@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
 
-const { render, head, ROUTES, routePath, absoluteUrl, translateRoute } = await import(
+const { render, head, ROUTES, routePath, absoluteUrl, translateRoute, isIndexable } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 )
 
@@ -45,7 +45,7 @@ for (const route of ROUTES) {
 const today = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${ROUTES.map((route) => {
+${ROUTES.filter(isIndexable).map((route) => {
   const alternates = ['fi', 'en']
     .map(
       (l) =>

@@ -12,6 +12,8 @@ export type PostTranslation = {
   slug: string
   title: string
   description: string
+  /** Short text for link previews and search results (front matter `summary`, else the description) */
+  summary: string
   /** Chapters, shown in the reader's index column (the body's ## headings). */
   sections: PostSection[]
   blocks: Block[]
@@ -31,6 +33,13 @@ export type Post = {
   authorRole: string
   /** Square author photo under public/ */
   authorImage: string
+  /**
+   * Unlisted: the page is published and works for anyone with the link (and
+   * in WhatsApp/LinkedIn previews), but it is left out of the blog list, the
+   * home page, the nav and the sitemap, and search engines are told not to
+   * index it. Remove the flag to publish the post properly.
+   */
+  unlisted?: boolean
   tags: string[]
   /** Share image under public/, 1200x630 */
   image: Record<Locale, string>
@@ -44,7 +53,8 @@ function translation(source: string, file: string): PostTranslation {
   for (const block of blocks) {
     if (block.type === 'h2') sections.push({ id: block.id, label: block.label ?? block.text })
   }
-  return { slug: meta.slug, title: meta.title, description: meta.description ?? '', sections, blocks, file }
+  const description = meta.description ?? ''
+  return { slug: meta.slug, title: meta.title, description, summary: meta.summary || description, sections, blocks, file }
 }
 
 export const posts: Post[] = [
@@ -56,6 +66,7 @@ export const posts: Post[] = [
     author: 'Tapio Teräs',
     authorRole: 'Founder, Lead Full-Stack Developer',
     authorImage: 'blog/tapio-teras.webp',
+    unlisted: true,
     tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Tuya', 'Linux'],
     image: {
       fi: 'blog/energiaseuranta-fi.png',
@@ -67,6 +78,12 @@ export const posts: Post[] = [
     },
   },
 ]
+
+/** Posts shown in lists (blog index, home page). */
+export const listedPosts = posts.filter((p) => !p.unlisted)
+
+/** The blog section is public only once it has at least one listed post. */
+export const blogIsPublic = listedPosts.length > 0
 
 export function postById(id: string): Post {
   const post = posts.find((p) => p.id === id)

@@ -1,12 +1,13 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { posts } from '../blog/posts'
+import { blogIsPublic, listedPosts } from '../blog/posts'
 import { relativeHref } from '../routes'
 import PostCard from './PostCard'
 
 /** Latest posts on the home page. */
 export default function BlogTeaser() {
   const { t, locale, route } = useLanguage()
-  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2)
+  if (!blogIsPublic) return null
+  const latest = [...listedPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2)
 
   return (
     <section id="blogi" className="section">

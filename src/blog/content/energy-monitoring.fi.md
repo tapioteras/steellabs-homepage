@@ -2,6 +2,7 @@
 slug: vanha-mac-energiaseuranta
 title: Kodin automaatio vanhalla työläppärillä
 description: Vanha Intel-Mac oli lojunut toimettomana kaapin perällä vuosia siitä asti, kun siirryin Apple Silicon -Maciin. Olin monesti ajatellut, että koneessa on vielä potkua vaikka mihin, mutta ruuhkavuosien keskellä aika ja motivaatio kotiautomaatioprojektiin eivät riittäneet. Kerron, miten sain homman hoidettua tekoälyn avulla käytännössä muutaman tunnin panostuksella.
+summary: Vanha työläppäri kaapista kotipalvelimeksi: sähkönkulutuksen seuranta, nettikatkojen juurisyy ja LED-valot Home Assistantiin – tekoälyn kanssa muutamassa tunnissa.
 ---
 
 ::goals Mitä lähdin tavoittelemaan?
@@ -12,8 +13,8 @@ description: Vanha Intel-Mac oli lojunut toimettomana kaapin perällä vuosia si
 
 Lähtökohta oli tällainen:
 
-- **Laite:** vanha Intel-Mac, johon asensin kokeeksi Linux Mintin. Yritin ensin käyttää Macia Linuxilla tavallisena läppärinä, mutta virransäästöasetukset, Touch Barin ajurit ja näppäimistön pikanäppäimet toivat mieleen saman tutun Linux-säätämisen kuin aiempina vuosina. En ollut valmis käyttämään siihen enempää aikaa, joten kytkin läppärin laturiin ja säädin virta-asetukset niin, että saan siihen SSH-yhteyden kotiverkosta.
-- **Mittaus:** HomeWizard P1 -mittari, jonka tilasin muutamalla kympillä HomeWizardin omasta verkkokaupasta. Pyysin sähkön siirtoyhtiötä avaamaan sähkömittarin HAN-portin eli tiedonsiirtoportin. Muutaman päivän päästä siirtoyhtiö vastasi, että portti on avattu, ja pystyin tökkäämään P1-mittarin suoraan kiinni porttiin RJ12-liittimellä. Käytin P1:tä aluksi pelkästään HomeWizardin oman sovelluksen ja pilven kautta, johon kulutustiedot tallentuvat. Ostin kuitenkin kaveriksi Plus-jäsenyyden, jotta saan kulutuksen eriteltynä jokaiselle kolmelle vaiheelle.
+- **Laite:** vanha Intel-Mac, johon asensin kokeeksi Linux Mintin. Yritin ensin käyttää Macia Linuxilla tavallisena läppärinä, mutta virransäästöasetukset, Touch Barin ajurit ja näppäimistön pikanäppäimet toivat mieleen saman tutun Linux-säätämisen kuin aiempina vuosina. En ollut valmis käyttämään siihen enempää aikaa, joten kytkin läppärin laturiin ja säädin virta-asetukset niin, että kone ei sammu vaikka läppä suljettaisiin. Tämän jälkeen siirryin käyttämään konetta SSH-yhteydellä.
+- **Mittaus:** HomeWizard P1 -mittari, jonka tilasin muutamalla kympillä HomeWizardin omasta verkkokaupasta. Pyysin sähkönsiirtoyhtiötä avaamaan sähkömittarin HAN-portin eli tiedonsiirtoportin. Muutaman päivän päästä siirtoyhtiö vastasi, että portti on avattu, ja pystyin tökkäämään P1-mittarin suoraan kiinni sähkömittariin. Käytin P1:tä aluksi pelkästään heidän oman sovelluksen kautta, johon kulutustiedot tallentuvat. Päivitin tilaukseni Plus-tasolle, jotta saan kulutuksen eriteltynä jokaiselle kolmelle vaiheelle.
 
 Tässä vaiheessa en ollut vielä käyttänyt tekoälyä, vaan halusin lähinnä luoda puitteet datan keräämiselle omalle palvelimelle. Varsinainen promptaustyö alkoi vasta tästä.
 
@@ -21,13 +22,13 @@ Tässä vaiheessa en ollut vielä käyttänyt tekoälyä, vaan halusin lähinnä
 
 ## Työtapa: tmux ja Claude {#tyotapa}
 
-Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani tai jopa puhelimelta SSH-yhteyden Maciin ja avasin tmuxiin useita ikkunoita. Jokaisessa ikkunassa oli oma Claude-istunto ja oma tehtävä:
+Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani tai jopa puhelimelta SSH-yhteyden Maciin ja avasin tmuxin, jossa minulla oli useampi ikkuna auki. Jokaisessa ikkunassa oli oma Claude-istunto ja oma tehtävä:
 
 - ensimmäisessä Claude asensi Home Assistantin Docker-konttiin,
 - toisessa viilasimme Macin virta-asetukset järkeviksi palvelinkäyttöön,
 - kolmannessa Claude asensi Grafanan omaan konttiinsa, ja pyysin sitä luomaan alustavat näkymät tarpeisiini.
 
-Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-reitittimestä VPN-yhteyden käyttöön, jotta saan yhteyden palvelimeen myös kodin ulkopuolelta.
+Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-reitittimestä VPN-yhteyden käyttöön, jotta saan yhteyden palvelimeen myös kodin ulkopuolelta eikä IP:n vaihtuminen katko yhteyttä.
 
 ::quote Minä olin arkkitehti ja tuoteomistaja, Claude toteuttaja.
 
@@ -73,9 +74,11 @@ Minulla on tällä hetkellä kiinteähintainen sähkösopimus. Lisäsin Grafana-
 
 Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka näyttää…", ja hetken päästä se on valmis.
 
+Myöhemmin lisäsin vielä auton latausdatat ja opetin taustajärjestelmän tunnistamaan tietyt poikkeamat tietyissä vaihessa, eli esim. "kiuas päälle"-tapahtuma tunnistettiin ja pystyin siten arvioimaan, kuinka paljon mikäkin merkittävämmin sähköä syövä laite vaikuttaa kokonaiskulutukseen. Jatkoin kokeilua tekemällä myös bensa vs sähkö -vertailudatan. Tässä vaiheessa dataa oli näkyvillä jo sen verran, että päätin siirtyä käyttämään mittareita jatkuvan kehittämisen sijasta.
+
 ## LED-valonauha Bluetoothilla Home Assistantiin {#led | LED-nauha ja Tuya}
 
-Nälkä kasvoi syödessä, ja halusin kokeilla vielä yhtä asiaa: yhdistää marketista ostetun LED-valonauhan Bluetoothilla palvelimeen, jotta voin ohjata sitä Home Assistantin kautta. Alun perin nauhaa ohjattiin valmistajan omalla sovelluksella. Nauha on palvelimen vieressä, joten koneen oma Bluetooth-kantama riitti hyvin.
+Nälkä kasvoi syödessä, ja halusin jatkaa kokeiluita: yhdistin marketista ostetun LED-valonauhan Bluetoothilla palvelimeen, jotta voin ohjata sitä Home Assistantin kautta. Alun perin nauhaa ohjattiin valmistajan omalla sovelluksella. Nauha on palvelimen vieressä, joten koneen oma Bluetooth-kantama riitti hyvin.
 
 ::shot blogi-led.webp 900x1125 Kuva 5. Marketista ostettu LED-nauha, jota ohjataan nyt Home Assistantista.
 
@@ -90,6 +93,8 @@ Hyvä uutinen on, että pilveä tarvitaan vain kerran. Avain tallentuu Home Assi
 
 Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla, jos niin haluan. Grafanassa näkyvät samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
 
+Teknologiademomielessä LED-lippa oli omalla tavallaan hauska harjoitus, mutta en ehkä lähtisi tekemään vastaavaa uudelleen vaan ostaisin laadukkaamman ja paremmin tuetun laitteen käyttötarkoitukseeni.
+
 ::shot grafana-led-ohjaus.webp 1400x315 Kuva 6. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot on sumennettu.
 
 ::shot grafana-led.webp 1600x600 Kuva 7. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut on sumennettu.
@@ -102,13 +107,15 @@ Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleis
 
 Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on nyt sovittu vaihtoaika.
 
+Keräsin datan tekemällä lukuoikeuksilla varustetun systeemikyättäjän Unifi-reitittimelle, josta datat haetaan sopivin väliajoin ja koostetaan lopulta Grafanaan. Periaatteessa Unifi-hallintapaneelista tämä sama data saadaan myös visualisoitua, mutta halusin vielä enemmän vapautta muovailla verkkoyhteysdataa.
+
 ::shot grafana-katkot.webp 1600x600 Kuva 8. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut on sumennettu.
 
 ::quote Palvelimeni keräämä data nettikatkoista säästi aikaa ja rahaa – todennäköisesti myös operaattorilta.
 
 ## Tietoturva {#tietoturva}
 
-Kotipalvelin, joka tietää sähkönkulutuksen minuutin tarkkuudella, kertoo paljon myös arjesta. Siksi päätin muutamasta periaatteesta heti alussa:
+Kotipalvelin, joka tietää sähkönkulutuksen minuutin tarkkuudella, kertoo paljon myös arjesta. Tietoturva oli siis hyvä ottaa myös huomioon:
 
 - internetiin ei ole avattu yhtään porttia, vaan etäyhteys kulkee vain VPN:n kautta,
 - tietokantaan pääsee vain palvelimelta itseltään, ei edes kotiverkosta,
@@ -124,5 +131,6 @@ Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirt
 - **Data muuttaa keskustelun.** CSV-tiedosto kellonaikoineen sai aikaan sen, mihin valittaminen puhelinjonossa ei pystynyt.
 - **Fokus pysyy ongelmassa.** Tekoäly löytää työkalut asioiden hoitamiseen, joten pystyin keskittymään itse ongelman ratkaisemiseen. En jäänyt pitkiksi ajoiksi selvittämään ratkaisun kannalta epäolennaisia yksityiskohtia.
 - **Vanha kone kelpaa.** Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin aikoihin.
+- Oma Claude-lisenssi SSH:n päässä. Jos minulle tulee mikä tahansa idea, voin ottaa VPN:n kautta Claudeen suoraan SSH-yhteyden ja kehittää palvelimelleni uusia sovelluksia erittän matalalla kynnyksellä.
 
 Tämä oli vapaa-ajan harrasteprojekti, jonka sain vuosien lykkäämisen jälkeen vihdoin tehtyä tekoälyn avulla käytännössä tunneissa. Samalla se avasi minulle uuden maailman: kotiautomaation ja omien tietojen käsittelyn paikallisesti. Tekoälyavusteisen kehittämisen opit olen kuitenkin saanut töistä, missä sujuvoitamme tiimin kanssa jatkuvasti kehittäjien arkea vastaavanlaisilla automaatioilla.

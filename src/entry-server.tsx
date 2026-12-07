@@ -6,9 +6,9 @@ import { renderToString } from 'react-dom/server'
 import App from './App'
 import { BUSINESS_ID, content, LOCALES, type Locale } from './i18n/content'
 import { postById } from './blog/posts'
-import { absoluteUrl, routePath, ROUTES, SITE_URL, translateRoute, type Route } from './routes'
+import { absoluteUrl, isIndexable, routePath, ROUTES, SITE_URL, translateRoute, type Route } from './routes'
 
-export { ROUTES, routePath, absoluteUrl, translateRoute }
+export { ROUTES, routePath, absoluteUrl, translateRoute, isIndexable }
 
 export function render(route: Route): string {
   return renderToString(
@@ -63,7 +63,7 @@ function pageMeta(route: Route): PageMeta {
       const tr = post.i18n[route.locale]
       return {
         title: tr.title,
-        description: tr.description,
+        description: tr.summary,
         image: `${SITE_URL}/${post.image[route.locale]}`,
         imageAlt: tr.title,
         type: 'article',
@@ -150,6 +150,8 @@ export function head(route: Route): string {
     `<title>${esc(route.page === 'post' ? `${meta.title} | Steel Labs` : meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
+    // unlisted pages: reachable by link and previewable, but kept out of search
+    ...(isIndexable(route) ? [] : [`<meta name="robots" content="noindex, nofollow" />`]),
     ...LOCALES.map(
       (l) => `<link rel="alternate" hreflang="${l}" href="${absoluteUrl(translateRoute(route, l))}" />`,
     ),
