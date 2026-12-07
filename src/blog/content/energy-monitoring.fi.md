@@ -65,7 +65,7 @@ Minulla on tällä hetkellä kiinteähintainen sähkösopimus. Lisäsin Grafana-
 
 ::shot grafana-teho.webp 1180x700 Kuva 2. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella.
 
-::shot grafana-kertynyt.webp 1350x650 Kuva 3. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Luvut ja päivämäärät sumennettu.
+::shot grafana-kertynyt.webp 1350x650 Kuva 3. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Keltainen pystypalkki on oma merkintäni aikasarjassa: silloin eristin talon alapohjan talven ajaksi. Halusin merkinnän kaikkiin visualisointeihin, jotta näen eristyksen vaikutuksen sähkönkulutukseen eri paneeleissa. Luvut ja päivämäärät sumennettu.
 
 Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka näyttää…", ja hetken päästä se on valmis.
 
