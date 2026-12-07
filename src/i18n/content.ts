@@ -80,13 +80,6 @@ export type Content = {
     ctaHeading: string
     ctaText: string
   }
-  careers: {
-    eyebrow: string
-    heading: string
-    status: string
-    text: string
-    follow: string
-  }
   share: {
     label: string
     native: string
@@ -123,7 +116,6 @@ export const content: Record<Locale, Content> = {
         { href: '#osaaminen', label: 'Skills' },
         { href: '#referenssit', label: 'Work' },
         { href: 'blog', label: 'Blog', page: 'blog' },
-        { href: '#ura', label: 'Careers' },
         { href: '#yhteys', label: 'Contact' },
       ],
       cta: 'Get in touch',
@@ -216,13 +208,6 @@ export const content: Record<Locale, Content> = {
       ctaHeading: 'Questions, or need a hand?',
       ctaText: 'Drop me a message:',
     },
-    careers: {
-      eyebrow: '// careers',
-      heading: 'Join Steel Labs?',
-      status: 'No open positions',
-      text: 'There are no open positions at the moment. Follow Steel Labs on LinkedIn to hear first when that changes.',
-      follow: 'Follow on LinkedIn ↗',
-    },
     share: {
       label: 'Share',
       native: 'Share…',
@@ -258,7 +243,6 @@ export const content: Record<Locale, Content> = {
         { href: '#osaaminen', label: 'Osaaminen' },
         { href: '#referenssit', label: 'Referenssit' },
         { href: 'blog', label: 'Blogi', page: 'blog' },
-        { href: '#ura', label: 'Ura' },
         { href: '#yhteys', label: 'Yhteys' },
       ],
       cta: 'Ota yhteyttä',
@@ -350,13 +334,6 @@ export const content: Record<Locale, Content> = {
       endOfLog: '// kirjoituksen loppu',
       ctaHeading: 'Heräsikö kysymyksiä tai tarvitsetko apua?',
       ctaText: 'Laittele viestiä:',
-    },
-    careers: {
-      eyebrow: '// ura',
-      heading: 'Töihin Steel Labsille?',
-      status: 'Ei avoimia työpaikkoja',
-      text: 'Meillä ei ole tällä hetkellä avoimia työpaikkoja. Seuraa Steel Labsia LinkedInissä, niin kuulet ensimmäisten joukossa, kun tilanne muuttuu.',
-      follow: 'Seuraa LinkedInissä ↗',
     },
     share: {
       label: 'Jaa',

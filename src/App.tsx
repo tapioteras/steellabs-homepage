@@ -3,7 +3,6 @@ import Hero from './components/Hero'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import BlogTeaser from './components/BlogTeaser'
-import Careers from './components/Careers'
 import BlogIndex from './components/BlogIndex'
 import BlogPost from './components/BlogPost'
 import Footer from './components/Footer'
@@ -20,7 +19,6 @@ function Page({ route }: { route: Route }) {
           <Skills />
           <Projects />
           <BlogTeaser />
-          <Careers />
         </>
       )
     case 'blog':

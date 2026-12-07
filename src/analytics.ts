@@ -102,7 +102,6 @@ function linkLocation(el: Element): string {
   if (el.closest('#referenssit')) return 'projects'
   if (el.closest('#blogi, .blog-index')) return 'blog'
   if (el.closest('.reader')) return 'post'
-  if (el.closest('#ura')) return 'careers'
   if (el.closest('.site-footer')) return 'footer'
   return 'page'
 }

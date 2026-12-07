@@ -792,52 +792,6 @@ a {
   text-shadow: 0 0 22px rgba(0, 255, 242, 0.35);
 }
 
-/* ---------- Careers ---------- */
-
-.careers-panel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  background:
-    repeating-linear-gradient(-45deg, rgba(255, 43, 214, 0.05) 0 12px, transparent 12px 24px),
-    var(--panel);
-  border: 1px solid rgba(255, 43, 214, 0.35);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.careers-panel h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.careers-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.careers-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--magenta);
-}
-
-.careers-led {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--magenta);
-  box-shadow: 0 0 10px var(--magenta);
-  animation: blink 2.4s steps(1) infinite;
-}
-
 /* ---------- Share buttons ---------- */
 
 .share {
@@ -1290,9 +1244,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .careers-led {
-    animation: none;
-  }
   .reader-progress-fill {
     transition: none;
   }
