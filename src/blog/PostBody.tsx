@@ -61,6 +61,12 @@ function PostBody({ blocks }: { blocks: Block[] }) {
                 </ol>
               </section>
             )
+          case 'quote':
+            return (
+              <blockquote key={i} className="post-quote" data-block="quote">
+                <p>{renderInline(block.text)}</p>
+              </blockquote>
+            )
           case 'todo':
             // notes to self: visible while writing, never on the published site
             return import.meta.env.DEV ? (

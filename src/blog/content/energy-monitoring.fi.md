@@ -29,6 +29,8 @@ Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani tai jopa puhelimel
 
 Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-reitittimestä VPN-yhteyden käyttöön, jotta saan yhteyden palvelimeen myös kodin ulkopuolelta.
 
+::quote Minä olin arkkitehti ja tuoteomistaja, Claude toteuttaja.
+
 ## Arkkitehtuuri {#arkkitehtuuri}
 
 Kokonaisuus pääpiirteissään tällä hetkellä:
@@ -55,6 +57,8 @@ Kannettava on ensivaikutelman perusteella yllättävän hyvä kotipalvelin minun
 - **Akun hoito.** Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi jopa turvota. Siksi Claude asensi `applesmc-next`-moduulin. Se on DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone käynnistyy. Aion vielä rakentaa Claudelle jonkinlaisen kuntotarkistuksen, jotta pysyn kartalla akun tilasta.
 
 Plussana palvelin selviää lyhyistä sähkökatkoista, koska akku pitää sen käynnissä.
+
+::quote Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin koskaan.
 
 ## Data ja näkymät {#data}
 
@@ -101,6 +105,8 @@ Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleis
 Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on nyt sovittu vaihtoaika.
 
 ::shot grafana-katkot.webp 1600x600 Kuva 8. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
+
+::quote CSV-tiedosto kellonaikoineen sai aikaan sen, mihin valittaminen puhelinjonossa ei pystynyt.
 
 ## Tietoturva {#tietoturva}
 

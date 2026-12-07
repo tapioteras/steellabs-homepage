@@ -22,6 +22,8 @@
 //   ::goals Title                         numbered goal cards
 //   1. **Point.** Explanation
 //
+//   ::quote Punchline                     highlighted pull quote
+//
 //   TODO: note                            shown only in `npm run dev`
 import { Fragment, type ReactNode } from 'react'
 
@@ -34,6 +36,7 @@ export type Block =
   | { type: 'shot'; file: string; w: number; h: number; caption: string }
   | { type: 'goals'; title: string; items: string[] }
   | { type: 'todo'; text: string }
+  | { type: 'quote'; text: string }
 
 export type PostDoc = {
   meta: Record<string, string>
@@ -72,6 +75,8 @@ export function parsePost(source: string): PostDoc {
         else if (items.length) items[items.length - 1] += ` ${line}`
       }
       blocks.push({ type: 'goals', title: m[1], items })
+    } else if ((m = /^::quote\s*(.*)$/.exec(first))) {
+      blocks.push({ type: 'quote', text: [m[1], ...lines.slice(1)].join(' ').trim() })
     } else if ((m = /^TODO:?\s*(.*)$/.exec(first))) {
       blocks.push({ type: 'todo', text: [m[1], ...lines.slice(1)].join(' ') })
     } else if ((m = /^::diagram\s*(.*)$/.exec(first))) {
@@ -178,6 +183,9 @@ export function serializeBody(body: HTMLElement): string {
         .map((li) => clean(inlineFrom(li.querySelector('.post-goal-text') ?? li)))
         .filter(Boolean)
       out.push([`::goals ${title}`, ...items.map((item, i) => `${i + 1}. ${item}`)].join('\n'))
+    } else if (node.dataset.block === 'quote') {
+      const text = clean(inlineFrom(node.querySelector('p') ?? node))
+      if (text) out.push(`::quote ${text}`)
     } else if (node.dataset.block === 'todo') {
       const text = clean(inlineFrom(node)).replace(/^TODO:?\s*/, '')
       if (text) out.push(`TODO: ${text}`)
