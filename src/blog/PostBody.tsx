@@ -9,6 +9,18 @@ import { assetHref } from '../routes'
 // unchanged. Memoized: while editing, the DOM belongs to the browser and
 // React must not re-render it.
 
+// Icons for goal cards, in order (energy, connection, sport, chart…)
+const GOAL_ICONS = [
+  <path key="0" d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  <path key="1" d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01" />,
+  <g key="2">
+    <circle cx="6" cy="16" r="4" />
+    <circle cx="18" cy="16" r="4" />
+    <path d="M6 16l4-8h6l2 8M10 8 8 5H6M14 5h3" />
+  </g>,
+  <path key="3" d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+]
+
 function PostBody({ blocks }: { blocks: Block[] }) {
   const { locale, route } = useLanguage()
 
@@ -30,6 +42,32 @@ function PostBody({ blocks }: { blocks: Block[] }) {
             )
           case 'p':
             return <p key={i}>{renderInline(block.text)}</p>
+          case 'goals':
+            return (
+              <section key={i} className="post-goals" data-block="goals">
+                <p className="post-goals-title">{renderInline(block.title)}</p>
+                <ol>
+                  {block.items.map((item, j) => (
+                    <li key={j}>
+                      <span className="post-goal-head" contentEditable={false} aria-hidden="true">
+                        <span className="post-goal-num">{String(j + 1).padStart(2, '0')}</span>
+                        <svg viewBox="0 0 24 24" className="post-goal-icon">
+                          {GOAL_ICONS[j % GOAL_ICONS.length]}
+                        </svg>
+                      </span>
+                      <span className="post-goal-text">{renderInline(item)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          case 'todo':
+            // notes to self: visible while writing, never on the published site
+            return import.meta.env.DEV ? (
+              <p key={i} className="post-todo" data-block="todo">
+                TODO: {renderInline(block.text)}
+              </p>
+            ) : null
           case 'ul':
             return (
               <ul key={i}>

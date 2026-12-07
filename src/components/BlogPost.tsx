@@ -22,7 +22,6 @@ export default function BlogPost({ postId }: { postId: string }) {
   const { t, locale, route } = useLanguage()
   const post = postById(postId)
   const tr = post.i18n[locale]
-  const logId = `LOG-${String(post.number).padStart(3, '0')}`
   const url = absoluteUrl(route)
 
   const screenRef = useRef<HTMLDivElement>(null)
@@ -123,9 +122,6 @@ export default function BlogPost({ postId }: { postId: string }) {
       <div className="reader-frame">
         <div className="reader-titlebar">
           <span className="reader-led" aria-hidden="true" />
-          <span className="reader-logid">{logId}</span>
-          <span className="reader-titlebar-sep" aria-hidden="true">//</span>
-          <span className="reader-titlebar-label">{t.blog.eyebrow.replace('// ', '')}</span>
           {EDITABLE && (
             <span className="reader-edit">
               {status && <span className="reader-edit-status">{status}</span>}
@@ -182,7 +178,7 @@ export default function BlogPost({ postId }: { postId: string }) {
           <div className="reader-screen" ref={screenRef}>
             <header className="post-header" key={`h${version}`}>
               <span className="section-eyebrow">
-                {logId} · {post.author} · {formatDate(post.date, locale)}
+                {post.author} · {formatDate(post.date, locale)}
               </span>
               <h1 className="post-title" ref={titleRef} contentEditable={editable} suppressContentEditableWarning>
                 {tr.title}
@@ -225,7 +221,7 @@ export default function BlogPost({ postId }: { postId: string }) {
         </div>
 
         <div className="reader-status" aria-hidden={!editable}>
-          <span>{logId}</span>
+          <span>{t.blog.progress} %</span>
           {editable && (
             <span className="reader-edit">
               {status && <span className="reader-edit-status">{status}</span>}
@@ -237,7 +233,7 @@ export default function BlogPost({ postId }: { postId: string }) {
             <span className="reader-progress-fill" style={{ width: `${progress}%` }} />
           </span>
           <span className="reader-progress-value">
-            {t.blog.progress} {String(progress).padStart(3, ' ')}%
+            {String(progress).padStart(3, ' ')}
           </span>
         </div>
       </div>

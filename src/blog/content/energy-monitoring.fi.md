@@ -1,40 +1,35 @@
 ---
 slug: vanha-mac-energiaseuranta
-title: Vanha Mac kaapin perältä: oma energia- ja verkkoseuranta tekoälyn kanssa
-description: Kaapista löytynyt Intel-Mac muuttui kotipalvelimeksi, joka seuraa sähkönkulutusta ja nettikatkoja. Rakensin kaiken Clauden avulla kirjoittamatta itse riviäkään koodia.
+title: Kodin automaatio vanhalla työläppärillä
+description: Vanha Intel-Mac on lojunut toimettomana kaapin perällä useita vuosia siitä asti, kun siirryin Apple Silicon -Maciin. Olen monesti ajatellut, että koneessa on vielä potkua vaikka mihin, mutta ruuhkavuosien keskellä aikaa tai motivaatiota kotiautomaatioprojektin aloittamiseen ei ole löytynyt. Kerron, miten sain homman hoidettua tekoälyn avulla käytännössä muutaman tunnin panostuksella.
 ---
 
-> Kaikki alkoi siitä, kun löysin kaapin perältä vanhan Intel-Macin. Pian siinä pyöri Linux Mint, ja kone luki sähkömittaria kymmenen sekunnin välein. Se keräsi myös tietoa nettikatkoista, ja niiden perusteella valokuituoperaattori vaihtaa meille uuden mediamuuntimen. Itse en kirjoittanut riviäkään koodia.
+::goals Mitä lähdin tavoittelemaan?
+1. **Sähkönkulutus näkyviin.** Halusin paremman kuvan hiljattain ostamamme talon sähkönkulutuksesta, jotta voisin suunnitella esimerkiksi energiaremonttia.
+2. **Faktaa nettikatkoista.** Valokuituyhteys ei tuntunut toimivan kunnolla, vaan katkeili. Halusin ongelman juurisyystä faktaa keskustelun pohjaksi.
 
-Se ei johdu siitä, ettenkö osaisi. Olen koodannut yläasteelta asti ja tehnyt ohjelmistokehitystä työkseni yli viisitoista vuotta, myös kehitystiimejä johtaen. Nykyään olen uppoutunut tekoälyavusteiseen kehittämiseen. Minulle sen ydin on tämä: pitkä kokemus koodaamisesta ja tiimin johtamisesta yhdistyy tekoälyyn. Kokemus kertoo, mitä kannattaa rakentaa ja miten. Tekoäly hoitaa toteutuksen. Tämä projekti on siitä hyvä esimerkki.
+## Vanha läppäri hyötykäyttöön {#alku}
 
-## Kaapin perältä {#alku}
+Lähtökohta oli tällainen:
 
-Olen haaveillut vuosia, että voisin seurata omaa sähkönkulutustani. Halusin tietää, mihin kilowatit oikeasti menevät, miten kulutus vaihtelee pörssisähkön hinnan mukaan ja mitä tapahtuu kovilla pakkasilla. Ruuhkavuosina projekti jäi kuitenkin aina "sitten joskus" -listalle.
+- **Laite:** vanha Intel-Mac, johon asensin kokeeksi Linux Mintin. Yritin ensin käyttää Macia Linuxilla tavallisena läppärinä, mutta virransäästöasetukset, Touch Barin ajurit ja näppäimistön pikanäppäimet toivat mieleen saman tutun Linux-säätämisen kuin aiempina vuosina. En ollut valmis käyttämään siihen enempää aikaa, joten kytkin läppärin laturiin ja säädin virta-asetukset niin, että saan siihen SSH-yhteyden kotiverkosta.
+- **Mittaus:** HomeWizard P1 -mittari, jonka tilasin muutamalla kympillä HomeWizardin omasta verkkokaupasta. Pyysin sähkön siirtoyhtiötä avaamaan sähkömittarin HAN-portin eli tiedonsiirtoportin. Muutaman päivän päästä siirtoyhtiö vastasi, että portti on avattu, ja pystyin tökkäämään P1-mittarin suoraan kiinni porttiin RJ12-liittimellä. Käytin P1:tä aluksi pelkästään HomeWizardin oman sovelluksen ja pilven kautta, johon kulutustiedot tallentuvat. Ostin kuitenkin kaveriksi Plus-jäsenyyden, jotta saan kulutuksen eriteltynä jokaiselle kolmelle vaiheelle.
 
-Tekoäly muutti tilanteen. Kun toteutuksen voi antaa tekoälylle, harrasteprojekti mahtuu iltojen lomaan. Riittää, että tietää, mitä haluaa. Kun vanha Mac löytyi, tilaisuus oli vihdoin käsillä.
-
-Lähtökohta oli yksinkertainen:
-
-- **Laite:** vanha Intel-Mac, johon asensin Linux Mintin. Käyttöjärjestelmä on kevyt ja vakaa, ja se toimii vanhallakin koneella yllättävän sujuvasti.
-- **Mittaus:** HomeWizard P1 -mittari, joka kytketään sähkömittarin HAN-porttiin. Verkkoyhtiön täytyy ensin avata portti, mutta pyyntö hoitui helposti.
-- **Toteuttaja:** Claude. Minä kerroin, mitä halusin. Claude suunnitteli, asensi, määritti ja korjasi.
+Tässä vaiheessa en ollut vielä käyttänyt tekoälyä, vaan halusin lähinnä luoda puitteet datan keräämiselle omalle palvelimelle. Varsinainen promptaustyö alkoi vasta tästä.
 
 ## Työtapa: tmux ja Claude {#tyotapa}
 
-Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani kotiverkossa SSH-yhteyden Maciin ja avasin tmuxiin useita ikkunoita. Jokaisessa ikkunassa oli oma Claude-istunto ja oma tehtävä:
+Rakensin kaiken Linuxin komentorivillä. Otin pääkoneeltani tai jopa puhelimelta SSH-yhteyden Maciin ja avasin tmuxiin useita ikkunoita. Jokaisessa ikkunassa oli oma Claude-istunto ja oma tehtävä:
 
-- ensimmäinen asensi Home Assistantin Docker-konttiin ja määritti sen,
-- toinen sääti Macin virta-asetukset palvelinkäyttöön sopiviksi,
-- kolmas asensi Grafanan omaan konttiinsa ja rakensi näkymät.
+- ensimmäisessä Claude asensi Home Assistantin Docker-konttiin,
+- toisessa viilasimme Macin virta-asetukset järkeviksi palvelinkäyttöön,
+- kolmannessa Claude asensi Grafanan omaan konttiinsa, ja pyysin sitä luomaan alustavat näkymät tarpeisiini.
 
-Tuntui kuin olisin johtanut pientä tiimiä. Annoin jokaiselle selkeän tehtävän, kävin välillä katsomassa tilannetta ja tein päätökset. tmux pitää istunnot käynnissä, vaikka yhteys katkeaisi. Työ jatkuu siitä, mihin se jäi.
-
-Myöhemmin siirsin Clauden pysyvästi palvelimelle. UniFi-verkon Teleport-VPN:n avulla pääsen kotiverkkoon turvallisesti mistä tahansa. Puhelimessa on SSH-sovellus, joten voin antaa Claudelle ohjeita missä vain. Jos saan idean bussipysäkillä, kirjoitan sen suoraan oikeaan tmux-ikkunaan.
+Annoin palvelimelle kiinteän IP-osoitteen kotiverkossa ja otin Ubiquitin UniFi-reitittimestä VPN-yhteyden käyttöön, jotta saan yhteyden palvelimeen myös kodin ulkopuolelta.
 
 ## Arkkitehtuuri {#arkkitehtuuri}
 
-Kokonaisuus pääpiirteissään:
+Kokonaisuus pääpiirteissään tällä hetkellä:
 
 ::diagram Kuva 1. Sähkömittarin tiedot kulkevat HAN-portista P1-mittarin kautta keräimelle ja Home Assistantille. Sieltä ne tallentuvat InfluxDB:hen ja näkyvät Grafanassa. Etäyhteys kulkee aina VPN:n kautta.
 
@@ -43,40 +38,42 @@ Kokonaisuus pääpiirteissään:
 - **Home Assistant** hoitaa integraatiot ja automaatiot, esimerkiksi ilmoitukset puhelimeen.
 - **Verkkovahti** mittaa yhteyskatkoja ja selvittää, mistä ne johtuvat.
 - **InfluxDB** on aikasarjoille tehty tietokanta. Kaikki tiedot tallentuvat sinne.
-- **Grafana** näyttää tiedot selkeinä näkyminä, joita oikeasti jaksaa katsoa.
+- **Grafana** näyttää tiedot selkeinä näkyminä, ja hallitsen niitä MCP-yhteydellä palvelimella pyörivästä Claudesta käsin.
 
-Kaikki palvelut toimivat Docker-konteissa. Siksi kokonaisuuden voi asentaa, päivittää tai siirtää toiselle koneelle muutamalla komennolla.
+Kaikki palvelut toimivat Docker-konteissa, joten ne voi siirtää toiselle koneelle muutamalla komennolla, jos läppäri palvelimena osoittautuukin ajan myötä huonoksi ideaksi.
 
-## Läppäri palvelimena {#akku}
+HomeWizardin dataa oli tässä vaiheessa osittain palvelimen tietokannassa ja osittain HomeWizardin pilvessä. Latasin datan pilvestä CSV-tiedostona ja pyysin Claudea siirtämään sen palvelimen tietokantaan. Myöhemmin palvelin oli pari päivää pois linjoilta eikä kerännyt kulutustietoja. Silloinkin hain puuttuvat tiedot pilvestä ja pyysin Claudea ajamaan toisen siirron.
 
-Kannettava on yllättävän hyvä kotipalvelin. Se on hiljainen ja kuluttaa vähän sähköä, ja sen akku toimii varavirtalähteenä. Palvelinkäytössä on kuitenkin muutama sudenkuoppa, jotka Claude ratkaisi:
+## Läppäri palvelimena: uhka vai mahdollisuus? {#akku}
+
+Kannettava on ensivaikutelman perusteella yllättävän hyvä kotipalvelin minun käyttööni. Se on hiljainen ja kuluttaa vähän sähköä, ja sen akku toimii varavirtalähteenä. Palvelinkäytössä on kuitenkin muutama sudenkuoppa, jotka Claude ratkaisi puolestani:
 
 - **Kansi kiinni, kone päällä.** Kone ei saa mennä lepotilaan, kun kannen sulkee.
 - **Virransäästö.** Tarpeettomat osat, kuten erillinen näytönohjain, ovat säästötilassa.
-- **Akun hoito.** Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi jopa turvota. Siksi Claude asensi `applesmc-next`-moduulin. Se on DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone käynnistyy.
+- **Akun hoito.** Jos akku on jatkuvasti täynnä, se vanhenee nopeasti ja voi jopa turvota. Siksi Claude asensi `applesmc-next`-moduulin. Se on DKMS:llä käännettävä kernel-moduuli, jolla Macin SMC-piirille voi asettaa latausrajan. Nyt akku pysyy noin 60 prosentissa. Systemd-palvelu palauttaa rajan aina, kun kone käynnistyy. Aion vielä rakentaa Claudelle jonkinlaisen kuntotarkistuksen, jotta pysyn kartalla akun tilasta.
 
-Lisäksi palvelin selviää lyhyistä sähkökatkoista, koska akku pitää sen käynnissä.
+Plussana palvelin selviää lyhyistä sähkökatkoista, koska akku pitää sen käynnissä.
 
 ## Data ja näkymät {#data}
 
-Kun tietoa tulee kymmenen sekunnin välein jokaisesta vaiheesta, näkee asioita, jotka eivät kuukausilaskusta selviä:
+Minulla on tällä hetkellä kiinteähintainen sähkösopimus. Lisäsin Grafana-näkymään kentät, joihin voin syöttää sopimukseni hinnat ja verrata niitä pörssisähkön hintaan. Tässä muutamia asioita, jotka keksin visualisoida sähkönseurantanäkymääni:
 
 - miten kulutus vaihtelee pörssisähkön hinnan ja ulkolämpötilan mukaan,
 - mitkä kuormat toistuvat: lämmityslaitteet jättävät vaihetietoihin selvän sormenjäljen,
-- vaihevirrat, ja puhelimeen tulee hälytys, jos pääsulakkeet ovat koetuksella,
+- vaihevirrat: Home Assistant lähettää puhelimeen push-ilmoituksen, jos pääsulakkeet ovat koetuksella. Ilmoituksen pitäisi tulla perille, vaikka palvelin on kotiverkossa (varmistus on vielä työn alla),
 - omat muistiinpanot kaavioissa: esimerkiksi tiivistystöiden vaikutus näkyy suoraan käyrässä.
 
 ::shot grafana-teho.webp 1180x700 Kuva 2. Teho vaiheittain ja ulkolämpötila (katkoviiva) kolmen vuorokauden ajalta. Luvut, akselit ja selitteet on sumennettu tarkoituksella.
 
-::shot grafana-hinta.webp 1060x600 Kuva 3. Pörssisähkön hinta verrattuna kiinteään hintaan (oranssi katkoviiva) viikon ajalta. Luvut sumennettu.
+::shot grafana-kertynyt.webp 1350x650 Kuva 3. Kertynyt sähkölasku pörssisopimuksella (sininen) ja kiinteällä sopimuksella (oranssi) kuukauden ajalta. Luvut ja päivämäärät sumennettu.
 
 Parasta on, että uuden näkymän saa yhdellä pyynnöllä. Kirjoitan "lisää paneeli, joka näyttää…", ja hetken päästä se on valmis.
 
-## Marketin LED-nauha Home Assistantiin {#led | LED-nauha ja Tuya}
+## LED-valonauha Bluetoothilla Home Assistantiin {#led | LED-nauha ja Tuya}
 
-Kun perusta toimi, halusin kokeilla jotain pientä ja konkreettista: marketista ostettua LED-valonauhaa. Sitä ohjattiin Bluetoothilla valmistajan omalla sovelluksella, ja halusin sen Home Assistantin hallintaan. Nauha on palvelimen vieressä, joten koneen oma Bluetooth riitti hyvin.
+Nälkä kasvoi syödessä, ja halusin kokeilla vielä yhtä asiaa: yhdistää marketista ostetun LED-valonauhan Bluetoothilla palvelimeen, jotta voin ohjata sitä Home Assistantin kautta. Alun perin nauhaa ohjattiin valmistajan omalla sovelluksella. Nauha on palvelimen vieressä, joten koneen oma Bluetooth-kantama riitti hyvin.
 
-Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksiä kuin mikään muu osa projektia. Nauha käyttää Tuya-alustaa, ja Tuyan Bluetooth-laitteet salaavat liikenteensä. Home Assistantin Tuya BLE -lisäosa ohjaa nauhaa paikallisesti, mutta se tarvitsee laitteen salausavaimen. Avain haetaan kerran Tuyan pilvestä. Matkalla tuli vastaan nämä esteet:
+Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksiä kuin mikään muu osa projektia. Selvisi, että nauha käyttää Tuya-alustaa, ja Tuyan Bluetooth-laitteet salaavat liikenteensä. Home Assistantin Tuya BLE -lisäosa ohjaa nauhaa paikallisesti, mutta se tarvitsee laitteen salausavaimen. Avain haetaan kerran Tuyan pilvestä. Matkalla tuli vastaan nämä esteet:
 
 - **Docker ja Bluetooth.** Kontissa pyörivä Home Assistant ei aluksi saanut yhteyttä koneen Bluetoothiin. Syy oli Dockerin oletusarvoinen AppArmor-profiili, joka esti yhteyden Bluetooth-palveluun. Kontti tarvitsi lisäksi oikeudet verkkoliitäntöjen hallintaan.
 - **Tuyan kehittäjätili.** Salausavaimen hakemiseen tarvitaan Tuyan IoT-kehittäjäportaaliin oma pilviprojekti, oikea datakeskus (Keski-Eurooppa) ja muutama rajapintapalvelu käyttöön. Ensimmäinen yritys kaatui virheeseen 1114: projektilta puuttuivat rajapintaoikeudet.
@@ -85,40 +82,38 @@ Ajatus oli yksinkertainen, mutta toteutus vaati enemmän yrityksiä ja erehdyksi
 
 Hyvä uutinen on, että pilveä tarvitaan vain kerran. Avain tallentuu Home Assistantiin, ja sen jälkeen nauhaa ohjataan kokonaan paikallisesti. Kehittäjäportaalin kokeilujakso on maksuton, eikä sen päättyminen vaikuta ohjaukseen.
 
-Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla. Grafanassa näkyy samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
+Nyt nauha syttyy automaattisesti auringonlaskun aikaan valitulla värillä ja kirkkaudella ja sammuu illalla, jos niin haluan. Grafanassa näkyy samalla aikajanalla auringonlaskut ja -nousut sekä nauhan tilat. Lokista näkee, milloin valo syttyi ajastetusti ja milloin sitä ohjattiin käsin.
 
-::shot grafana-led.webp 1600x600 Kuva 4. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu.
+::shot grafana-led-ohjaus.webp 1400x315 Kuva 4. LED-nauhan hallintanäkymä Grafanassa: ohjaus, ajastus ja yhteyden korjaus. Kellonajat ja sijaintitiedot sumennettu.
 
-Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovelma kuormitti järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20 sekunnissa.
+::shot grafana-led.webp 1600x600 Kuva 5. LED-nauhan päälläoloajat (oranssit alueet) ja auringon korkeus viikon ajalta. Luvut sumennettu.
 
-Matkalla sattui myös kömmähdys. Claude kirjoitti siivousskriptin poistamaan epäonnistuneen asennusyrityksen jäänteet, mutta skripti poisti Home Assistantin laiterekisteristä myös kahdeksan muuta laitetta. Ne palautettiin varmuuskopiosta muutamassa minuutissa. Opetus on vanha mutta pätee yhä: tekoäly tekee virheitä siinä missä ihminenkin, joten varmuuskopiot kannattaa pitää kunnossa.
+Yksi ongelma jäi vielä: nauha katosi silloin tällöin linjoilta. Selvittelyn jälkeen juurisyy löytyi yllättävästä paikasta. Työpöydän Bluetooth-sovellus kuormitti järjestelmäväylää niin, että koneen Bluetooth-palvelu kaatui, ja yhteys nauhaan jäi jumiin. Home Assistantin uudelleenkäynnistys ei yksin auttanut. Jumissa oleva yhteys piti ensin katkaista. Nyt automaatio tekee molemmat, ja nauha palaa linjoille noin 20 sekunnissa. Yhteys elpyy nyt automaattisesti, ja sen voi korjata myös napin painalluksella suoraan Grafanasta.
 
 ## Nettikatkojen jäljillä {#verkko}
 
-Samalla ratkesi toinen ärsyttävä ongelma. Videopuhelut pätkivät, ja peleissä oli välillä viivepiikkejä. Koska palvelin oli jo käynnissä, pyysin Claudea tekemään Grafanaan palvelun, joka mittaa yhteyskatkoja. Palvelu kertoo myös, onko vika kotiverkossa vai internetyhteydessä.
+Valokuituyhteys on katkeillut jo pidempään: videopuhelut pätkivät, ja peleissä oli välillä muutaman sekunnin viivepiikkejä. Pyysin Claudea tekemään Grafanaan dashboardin, joka visualisoi yhteyskatkoja. Palvelu kerää katkoista tietoa palvelimelle ja kertoo, onko vika kotiverkossa vai internetyhteydessä.
 
-Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on sovittu aika.
+Kun tietoa oli kertynyt tarpeeksi, tilanne oli selvä: katkot johtuivat yhteydestä, eivät omasta Wi-Fistä. Vein katkot CSV-tiedostoon ja lähetin sen valokuituoperaattorille. Pelkän "netti pätkii joskus" -viestin sijaan operaattori sai tarkat kellonajat ja kestot. He löysivät vian, ja mediamuuntimen vaihdolle on nyt sovittu vaihtoaika.
 
-::shot grafana-katkot.webp 1600x600 Kuva 5. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
-
-Data voitti mutun. Jatko-osassa nähdään, tasaantuuko käyrä vaihdon jälkeen.
+::shot grafana-katkot.webp 1600x600 Kuva 6. Yhteyskatkot tunneittain kahden viikon ajalta. Juuri tällainen näkymä teki ongelmasta kiistattoman. Luvut sumennettu.
 
 ## Tietoturva {#tietoturva}
 
-Kotipalvelin, joka tietää sähkönkulutuksesi minuutin tarkkuudella, kertoo paljon myös arjestasi. Siksi päätin muutamasta periaatteesta heti alussa:
+Kotipalvelin, joka tietää sähkönkulutuksen minuutin tarkkuudella, kertoo paljon myös arjesta. Siksi päätin muutamasta periaatteesta heti alussa:
 
 - internetiin ei ole avattu yhtään porttia, vaan etäyhteys kulkee vain VPN:n kautta,
 - tietokantaan pääsee vain palvelimelta itseltään, ei edes kotiverkosta,
 - tunnukset ja avaimet ovat omassa tiedostossaan, eivät koodissa,
 - integraatioilla on vain tarvittavat oikeudet. Esimerkiksi verkon tiedot luetaan tunnuksella, jolla voi vain lukea.
 
-Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirteissään, enkä kerro osoitteita, verkkojen nimiä tai yksityiskohtia kodista.
+Sama koskee tätä kirjoitusta. Kuvasin arkkitehtuurin tarkoituksella pääpiirteissään, enkä kerro osoitteita, verkkojen nimiä tai yksityiskohtia kodistani.
 
 ## Opit {#opit}
 
-- **Kokemus on tekoälyn kanssa entistä arvokkaampaa.** Minä olin arkkitehti ja tuoteomistaja, Claude toteuttaja. Vuosien koodauskokemus ja tiimin johtaminen auttavat tässä eniten: tiedän, mitä pyytää, ja huomaan, kun tulos ei ole riittävän hyvä.
-- **Pienet palat rinnakkain.** Kun tehtävät on rajattu selkeästi ja jokaisella on oma tmux-ikkuna, työ sujuu paremmin kuin yhdellä jättipyynnöllä.
+- **Kokemus on tekoälyn kanssa entistä arvokkaampaa.** Minä olin arkkitehti ja tuoteomistaja, Claude toteuttaja. Vuosien kokemus ohjelmistoalalta eri rooleissa on edelleen hyödyksi: tiedän, mitä pyytää, ja huomaan, kun tulos ei ole riittävän hyvä. Tiedän, mitä teknisiä kokonaisuuksia haluan tehdä, ja osaan jäsentää työn tekoälylle järkeviksi kokonaisuuksiksi.
+- **Pienet palat rinnakkain.** Kun tehtävät on rajattu selkeästi ja jokaisella on oma tmux-ikkuna, työ sujuu paremmin kuin yhdellä jättipyynnöllä. Aloitan myös uuden keskustelun herkästi, ettei konteksti pääse paisumaan.
 - **Data muuttaa keskustelun.** CSV-tiedosto kellonaikoineen sai aikaan sen, mihin valittaminen puhelinjonossa ei pystynyt.
 - **Vanha kone kelpaa.** Kaapissa lojunut kone tekee nyt hyödyllisempää työtä kuin koskaan.
 
-Tämä on vapaa-ajan harrasteprojekti, mutta tein sen samalla otteella kuin asiakastyöt: selkeä tavoite, pienet askeleet, nopeasti näkyvä tulos ja tekoäly tekemässä raskaan työn. Jos haluat kokeilla samaa omassa organisaatiossasi, ota yhteyttä.
+Tämä oli vapaa-ajan harrasteprojekti, jonka sain vuosien lykkäämisen jälkeen vihdoin tehtyä tekoälyn avulla käytännössä tunneissa. Samalla se avasi minulle uuden maailman: kotiautomaation ja omien tietojen käsittelyn paikallisesti. Tekoälyavusteisen kehittämisen opit olen kuitenkin saanut töistä, missä sujuvoitamme tiimin kanssa jatkuvasti kehitystiimin arkea vastaavanlaisilla automaatioilla.

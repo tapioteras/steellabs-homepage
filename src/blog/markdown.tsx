@@ -18,6 +18,11 @@
 //
 //   ::diagram Caption                     the architecture diagram
 //   ::shot file.webp 1600x600 Caption     a screenshot under public/blog/
+//
+//   ::goals Title                         numbered goal cards
+//   1. **Point.** Explanation
+//
+//   TODO: note                            shown only in `npm run dev`
 import { Fragment, type ReactNode } from 'react'
 
 export type Block =
@@ -27,6 +32,8 @@ export type Block =
   | { type: 'ul'; items: string[] }
   | { type: 'diagram'; caption: string }
   | { type: 'shot'; file: string; w: number; h: number; caption: string }
+  | { type: 'goals'; title: string; items: string[] }
+  | { type: 'todo'; text: string }
 
 export type PostDoc = {
   meta: Record<string, string>
@@ -58,6 +65,15 @@ export function parsePost(source: string): PostDoc {
       blocks.push({ type: 'lede', text: lines.map((l) => l.replace(/^>\s?/, '')).join(' ') })
     } else if (lines.every((l) => /^[-*]\s/.test(l))) {
       blocks.push({ type: 'ul', items: lines.map((l) => l.replace(/^[-*]\s+/, '')) })
+    } else if ((m = /^::goals\s*(.*)$/.exec(first))) {
+      const items: string[] = []
+      for (const line of lines.slice(1)) {
+        if (/^\d+[.)]\s/.test(line)) items.push(line.replace(/^\d+[.)]\s+/, ''))
+        else if (items.length) items[items.length - 1] += ` ${line}`
+      }
+      blocks.push({ type: 'goals', title: m[1], items })
+    } else if ((m = /^TODO:?\s*(.*)$/.exec(first))) {
+      blocks.push({ type: 'todo', text: [m[1], ...lines.slice(1)].join(' ') })
     } else if ((m = /^::diagram\s*(.*)$/.exec(first))) {
       blocks.push({ type: 'diagram', caption: [m[1], ...lines.slice(1)].join(' ').trim() })
     } else if ((m = /^::shot\s+(\S+)\s+(\d+)x(\d+)\s*(.*)$/.exec(first))) {
@@ -156,7 +172,16 @@ export function serializeBody(body: HTMLElement): string {
       return
     }
     const tag = node.tagName
-    if (tag === 'H2' || tag === 'H3') {
+    if (node.dataset.block === 'goals') {
+      const title = clean(inlineFrom(node.querySelector('.post-goals-title') ?? document.createElement('p')))
+      const items = Array.from(node.querySelectorAll('li'))
+        .map((li) => clean(inlineFrom(li.querySelector('.post-goal-text') ?? li)))
+        .filter(Boolean)
+      out.push([`::goals ${title}`, ...items.map((item, i) => `${i + 1}. ${item}`)].join('\n'))
+    } else if (node.dataset.block === 'todo') {
+      const text = clean(inlineFrom(node)).replace(/^TODO:?\s*/, '')
+      if (text) out.push(`TODO: ${text}`)
+    } else if (tag === 'H2' || tag === 'H3') {
       const text = clean(inlineFrom(node))
       if (!text) return
       let id = node.id || slugify(text)

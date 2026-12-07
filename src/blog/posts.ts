@@ -21,7 +21,7 @@ export type PostTranslation = {
 
 export type Post = {
   id: string
-  /** Running number shown as the log id, e.g. LOG-001 */
+  /** Running number of the post */
   number: number
   date: string // YYYY-MM-DD
   readingMinutes: number

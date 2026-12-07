@@ -11,7 +11,6 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <a href={href} className="post-card">
       <span className="post-card-log">
-        LOG-{String(post.number).padStart(3, '0')}
         <span className="post-card-date">
           {post.author} · {formatDate(post.date, locale)} · {post.readingMinutes} {t.blog.readingTime}
         </span>
