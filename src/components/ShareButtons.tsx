@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { trackShare } from '../analytics'
+import { shareUrl, trackShare } from '../analytics'
 
 /**
  * Share links for a page. `url` is the page's absolute canonical URL, so a
@@ -18,25 +18,27 @@ export default function ShareButtons({ url, title, id }: { url: string; title: s
 
   const copy = async () => {
     trackShare('copy', id)
+    const link = shareUrl(url, 'copy_link', 'share', id)
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(link)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.prompt(t.share.copyPrompt, url)
+      window.prompt(t.share.copyPrompt, link)
     }
   }
 
   const nativeShare = async () => {
     trackShare('native', id)
     try {
-      await navigator.share({ title, url })
+      await navigator.share({ title, url: shareUrl(url, 'native_share', 'share', id) })
     } catch {
       // dismissed by the user
     }
   }
 
-  const encodedUrl = encodeURIComponent(url)
+  const whatsappUrl = shareUrl(url, 'whatsapp', 'social', id)
+  const linkedinUrl = encodeURIComponent(shareUrl(url, 'linkedin', 'social', id))
 
   return (
     <div className="share" role="group" aria-label={t.share.label}>
@@ -48,7 +50,7 @@ export default function ShareButtons({ url, title, id }: { url: string; title: s
       )}
       <a
         className="share-btn"
-        href={`https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`${title} ${whatsappUrl}`)}`}
         target="_blank"
         rel="noreferrer noopener"
         onClick={() => trackShare('whatsapp', id)}
@@ -57,7 +59,7 @@ export default function ShareButtons({ url, title, id }: { url: string; title: s
       </a>
       <a
         className="share-btn"
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${linkedinUrl}`}
         target="_blank"
         rel="noreferrer noopener"
         onClick={() => trackShare('linkedin', id)}

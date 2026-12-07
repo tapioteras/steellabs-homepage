@@ -4,6 +4,7 @@ import { formatDate, postById } from '../blog/posts'
 import { serializeBody, serializePost } from '../blog/markdown'
 import PostBody from '../blog/PostBody'
 import { absoluteUrl, assetHref, relativeHref } from '../routes'
+import { trackReadProgress } from '../analytics'
 import ShareButtons from './ShareButtons'
 
 /** The on-page editor exists only in `npm run dev`; it is compiled out of the build. */
@@ -26,6 +27,17 @@ export default function BlogPost({ postId }: { postId: string }) {
 
   const screenRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
+  const sentMilestones = useRef(new Set<number>())
+
+  // Reading depth for analytics: 25/50/75/100 %, each once per page view.
+  useEffect(() => {
+    for (const milestone of [25, 50, 75, 100]) {
+      if (progress >= milestone && !sentMilestones.current.has(milestone)) {
+        sentMilestones.current.add(milestone)
+        trackReadProgress(post.id, milestone)
+      }
+    }
+  }, [progress, post.id])
   const [active, setActive] = useState(tr.sections[0]?.id ?? '')
 
   // Reading progress and the current chapter follow the scroll position.

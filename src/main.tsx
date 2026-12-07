@@ -5,12 +5,13 @@ import App from './App'
 import { routeFromPath } from './routes'
 import { initAnalytics } from './analytics'
 
-initAnalytics()
+const route = routeFromPath(window.location.pathname)
+initAnalytics(route.page === 'post' ? 'blog-post' : route.page)
 
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App route={routeFromPath(window.location.pathname)} />
+    <App route={route} />
   </StrictMode>
 )
 

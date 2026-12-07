@@ -8,6 +8,13 @@
 //   section_click    { link_target, link_location }   in-page links (#referenssit …)
 //   language_switch  { language }
 //   share            { method, content_type: 'article', item_id }   blog share buttons
+//   blog_read_progress { percent: '25'|'50'|'75'|'100', item_id }   reading depth, once each
+//
+// Every page view carries content_group ('home' | 'blog' | 'blog-post'), so blog
+// traffic can be filtered in GA reports. Traffic sources come from GA's own
+// referrer detection; links from the share buttons carry UTM tags
+// (utm_source=whatsapp|linkedin|copy_link|native_share, utm_campaign=blog_share)
+// because WhatsApp and copied links would otherwise show up as "Direct".
 
 const GA_MEASUREMENT_ID = 'G-BNFS0FEL37'
 const CONSENT_KEY = 'steellabs-analytics-consent'
@@ -35,6 +42,7 @@ export function getConsent(): Consent | null {
 
 let gaLoaded = false
 let trackingAllowed = false
+let contentGroup = 'home'
 
 function loadGa() {
   if (gaLoaded) return
@@ -49,6 +57,7 @@ function loadGa() {
   gtag('config', GA_MEASUREMENT_ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    content_group: contentGroup,
   })
   const script = document.createElement('script')
   script.async = true
@@ -91,6 +100,21 @@ function track(event: string, params: Record<string, string>) {
   gtag('event', event, params)
 }
 
+/** Reading depth of a blog post; call with 25, 50, 75 or 100, each once per page view. */
+export function trackReadProgress(itemId: string, percent: number) {
+  track('blog_read_progress', { percent: String(percent), item_id: itemId })
+}
+
+/** Adds UTM tags to a shared link so GA can tell where the visitor came from. */
+export function shareUrl(url: string, source: string, medium: string, itemId: string): string {
+  const u = new URL(url)
+  u.searchParams.set('utm_source', source)
+  u.searchParams.set('utm_medium', medium)
+  u.searchParams.set('utm_campaign', 'blog_share')
+  u.searchParams.set('utm_content', itemId)
+  return u.toString()
+}
+
 /** Blog share buttons (GA4's recommended `share` event). */
 export function trackShare(method: string, itemId: string) {
   track('share', { method, content_type: 'article', item_id: itemId })
@@ -128,7 +152,8 @@ function onClick(e: MouseEvent) {
   }
 }
 
-export function initAnalytics() {
+export function initAnalytics(group: string) {
+  contentGroup = group
   if (getConsent() === 'granted') {
     trackingAllowed = true
     loadGa()
