@@ -213,8 +213,8 @@ export const content: Record<Locale, Content> = {
       published: 'Published',
       progress: 'Read',
       endOfLog: '// end of post',
-      ctaHeading: 'Want results like this at work?',
-      ctaText: 'The same approach works for teams and organizations: clear goals, small steps and AI doing the heavy lifting.',
+      ctaHeading: 'Questions, or need a hand?',
+      ctaText: 'Drop me a message:',
     },
     careers: {
       eyebrow: '// careers',
@@ -348,8 +348,8 @@ export const content: Record<Locale, Content> = {
       published: 'Julkaistu',
       progress: 'Luettu',
       endOfLog: '// kirjoituksen loppu',
-      ctaHeading: 'Haluatko saman otteen omaan organisaatioosi?',
-      ctaText: 'Sama tapa toimii myös tiimeissä ja organisaatioissa: selkeä tavoite, pienet askeleet ja tekoäly tekemässä raskaan työn.',
+      ctaHeading: 'Heräsikö kysymyksiä tai tarvitsetko apua?',
+      ctaText: 'Laittele viestiä:',
     },
     careers: {
       eyebrow: '// ura',
