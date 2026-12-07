@@ -2,6 +2,13 @@
 <html lang="fi">
   <head>
     <meta charset="UTF-8" />
+    <!-- Every page is a folder (…/page/), and links, styles and images are
+         relative to it. Add a missing trailing slash before anything loads. -->
+    <script>
+      (function (l) {
+        if (!/\/$|\.[a-z0-9]+$/i.test(l.pathname)) l.replace(l.pathname + '/' + l.search + l.hash)
+      })(location)
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#05050a" />
