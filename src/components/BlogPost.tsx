@@ -15,9 +15,8 @@ const EDIT_TEXT = {
   en: { edit: 'Edit', save: 'Save', cancel: 'Cancel', saving: 'Saving…', saved: 'Saved', failed: 'Saving failed', description: 'Description (search engines and link previews)', hint: 'Ctrl+S saves, Esc cancels, Ctrl+B bolds. Figure captions are edited in the Markdown file.' },
 }
 
-// A single post, laid out like an old-school sci-fi data log reader: a
-// bevelled steel console with a title bar, a chapter index on the left, the
-// text on a "screen", and a status bar that shows how far you've read.
+// A single post as a classic blog article: one centred text column with the
+// site's own header, fonts and accent colour around it.
 
 export default function BlogPost({ postId }: { postId: string }) {
   const { t, locale, route } = useLanguage()
@@ -25,7 +24,7 @@ export default function BlogPost({ postId }: { postId: string }) {
   const tr = post.i18n[locale]
   const url = absoluteUrl(route)
 
-  const screenRef = useRef<HTMLDivElement>(null)
+  const articleRef = useRef<HTMLElement>(null)
   const [progress, setProgress] = useState(0)
   const sentMilestones = useRef(new Set<number>())
 
@@ -38,26 +37,16 @@ export default function BlogPost({ postId }: { postId: string }) {
       }
     }
   }, [progress, post.id])
-  const [active, setActive] = useState(tr.sections[0]?.id ?? '')
 
-  // Reading progress and the current chapter follow the scroll position.
+  // Reading progress follows the scroll position through the article.
   useEffect(() => {
     const update = () => {
-      const el = screenRef.current
+      const el = articleRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
       const total = rect.height - window.innerHeight * 0.6
       const read = Math.min(1, Math.max(0, -rect.top / Math.max(total, 1)))
       setProgress(Math.round(read * 100))
-
-      let current = tr.sections[0]?.id ?? ''
-      for (const section of tr.sections) {
-        const heading = document.getElementById(section.id)
-        if (heading && heading.getBoundingClientRect().top < window.innerHeight * 0.35) {
-          current = section.id
-        }
-      }
-      setActive(current)
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -130,146 +119,106 @@ export default function BlogPost({ postId }: { postId: string }) {
 
   const editable = EDITABLE && editing
 
+  const backHref = relativeHref(route, blogIsPublic ? { page: 'blog', locale } : { page: 'home', locale })
+  const photo = assetHref(route, post.authorImage)
+
   return (
-    <article className={editable ? 'reader is-editing' : 'reader'} onKeyDown={onKeyDown} onPaste={onPaste}>
-      <div className="reader-frame">
-        <div className="reader-titlebar">
-          <span className="reader-led" aria-hidden="true" />
-          {EDITABLE && (
-            <span className="reader-edit">
-              {status && <span className="reader-edit-status">{status}</span>}
-              {editing ? (
-                <>
-                  <button type="button" onClick={cancel}>{et.cancel}</button>
-                  <button type="button" className="is-primary" onClick={() => void save()}>{et.save}</button>
-                </>
-              ) : (
-                <button type="button" onClick={() => { setStatus(''); setEditing(true) }}>{et.edit}</button>
-              )}
-            </span>
-          )}
+    <>
+      <div className="article-progress" aria-hidden="true">
+        <span style={{ width: `${progress}%` }} />
+      </div>
+
+      <article
+        ref={articleRef}
+        className={editable ? 'article is-editing' : 'article'}
+        onKeyDown={onKeyDown}
+        onPaste={onPaste}
+      >
+        <header className="article-header" key={`h${version}`}>
           {/* while the blog is unlisted its index is empty, so go back home instead */}
-          <a
-            className="reader-back"
-            href={relativeHref(route, blogIsPublic ? { page: 'blog', locale } : { page: 'home', locale })}
-          >
+          <a className="article-back" href={backHref}>
             {blogIsPublic ? t.blog.backToBlog : t.blog.backHome}
           </a>
-        </div>
-
-        <div className="reader-body">
-          <aside className="reader-index" aria-label={t.blog.index}>
-            <div className="reader-index-inner">
-              <span className="reader-index-heading">{t.blog.index}</span>
-              <ol>
-                {tr.sections.map((section, i) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className={section.id === active ? 'is-active' : undefined}
-                    >
-                      <span className="reader-index-num">{String(i + 1).padStart(2, '0')}</span>
-                      {section.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <dl className="reader-meta">
-                <dt>{t.blog.author}</dt>
-                <dd>{post.author}</dd>
-                <dt>{t.blog.published}</dt>
-                <dd>
-                  <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                </dd>
-                <dt>{t.blog.length}</dt>
-                <dd>{post.readingMinutes} min</dd>
-              </dl>
-              <span className="post-card-tags">
-                {post.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </span>
-            </div>
-          </aside>
-
-          <div className="reader-screen" ref={screenRef}>
-            <header className="post-header" key={`h${version}`}>
-              <span className="section-eyebrow">
-                {post.author} · {formatDate(post.date, locale)}
-              </span>
-              <h1 className="post-title" ref={titleRef} contentEditable={editable} suppressContentEditableWarning>
-                {tr.title}
-              </h1>
-              {editable && (
-                <label className="post-desc-edit">
-                  <span>{et.description}</span>
-                  <p ref={descRef} contentEditable suppressContentEditableWarning>
-                    {tr.description}
-                  </p>
-                  <span className="post-edit-hint">{et.hint}</span>
-                </label>
-              )}
-              <ShareButtons url={url} title={tr.title} id={post.id} />
-            </header>
-
-            <div
-              className="post-body"
-              key={`b${version}`}
-              ref={bodyRef}
-              contentEditable={editable}
-              suppressContentEditableWarning
-              spellCheck={editable}
-            >
-              <PostBody blocks={tr.blocks} />
-            </div>
-
-            <footer className="post-end">
-              <div className="post-author">
-                <span className="post-author-frame">
-                <img
-                  className="post-author-photo"
-                  src={assetHref(route, post.authorImage)}
-                  alt={post.author}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  decoding="async"
-                />
-                </span>
-                <div>
-                  <p className="post-author-name">{post.author}</p>
-                  <p className="post-author-role">{post.authorRole}</p>
-                </div>
-              </div>
-              <ShareButtons url={url} title={tr.title} id={post.id} />
-              <div className="post-cta">
-                <h2>{t.blog.ctaHeading}</h2>
-                <p>{t.blog.ctaText}</p>
-                <a className="btn btn-primary" href="mailto:info@steellabs.io">
-                  info@steellabs.io
-                </a>
-              </div>
-            </footer>
-          </div>
-        </div>
-
-        <div className="reader-status" aria-hidden={!editable}>
-          <span>{t.blog.progress} %</span>
-          {editable && (
-            <span className="reader-edit">
-              {status && <span className="reader-edit-status">{status}</span>}
-              <button type="button" onClick={cancel}>{et.cancel}</button>
-              <button type="button" className="is-primary" onClick={() => void save()}>{et.save}</button>
+          <p className="article-meta">
+            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            <span aria-hidden="true">·</span>
+            {post.readingMinutes} min
+          </p>
+          <h1 className="article-title" ref={titleRef} contentEditable={editable} suppressContentEditableWarning>
+            {tr.title}
+          </h1>
+          <p
+            className="article-lede"
+            ref={descRef}
+            contentEditable={editable}
+            suppressContentEditableWarning
+          >
+            {tr.description}
+          </p>
+          {editable && <p className="post-edit-hint">{et.hint}</p>}
+          <div className="article-byline">
+            <img src={photo} alt="" width={44} height={44} decoding="async" />
+            <span>
+              <span className="article-byline-name">{post.author}</span>
+              <span className="article-byline-role">{post.authorRole}</span>
             </span>
-          )}
-          <span className="reader-progress">
-            <span className="reader-progress-fill" style={{ width: `${progress}%` }} />
-          </span>
-          <span className="reader-progress-value">
-            {String(progress).padStart(3, ' ')}
-          </span>
+          </div>
+          <ShareButtons url={url} title={tr.title} id={post.id} />
+        </header>
+
+        <div
+          className="article-body post-body"
+          key={`b${version}`}
+          ref={bodyRef}
+          contentEditable={editable}
+          suppressContentEditableWarning
+          spellCheck={editable}
+        >
+          <PostBody blocks={tr.blocks} />
         </div>
-      </div>
-    </article>
+
+        <footer className="article-footer">
+          <div className="post-author">
+            <span className="post-author-frame">
+              <img
+                className="post-author-photo"
+                src={photo}
+                alt={post.author}
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <div>
+              <p className="post-author-name">{post.author}</p>
+              <p className="post-author-role">{post.authorRole}</p>
+            </div>
+          </div>
+          <ShareButtons url={url} title={tr.title} id={post.id} />
+          <div className="post-cta">
+            <h2>{t.blog.ctaHeading}</h2>
+            <p>{t.blog.ctaText}</p>
+            <a className="btn btn-primary" href="mailto:info@steellabs.io">
+              info@steellabs.io
+            </a>
+          </div>
+        </footer>
+
+        {EDITABLE && (
+          <div className="post-editbar">
+            {status && <span className="post-editbar-status">{status}</span>}
+            {editing ? (
+              <>
+                <button type="button" onClick={cancel}>{et.cancel}</button>
+                <button type="button" className="is-primary" onClick={() => void save()}>{et.save}</button>
+              </>
+            ) : (
+              <button type="button" onClick={() => { setStatus(''); setEditing(true) }}>{et.edit}</button>
+            )}
+          </div>
+        )}
+      </article>
+    </>
   )
 }
