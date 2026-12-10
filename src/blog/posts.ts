@@ -66,7 +66,6 @@ export const posts: Post[] = [
     author: 'Tapio Teräs',
     authorRole: 'Founder, Lead Full-Stack Developer',
     authorImage: 'blog/tapio-teras.webp',
-    unlisted: true,
     tags: ['Claude Code', 'Home Assistant', 'InfluxDB', 'Grafana', 'Tuya', 'Linux'],
     image: {
       fi: 'blog/energiaseuranta-fi.png',

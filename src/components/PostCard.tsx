@@ -16,7 +16,7 @@ export default function PostCard({ post }: { post: Post }) {
         </span>
       </span>
       <h3>{tr.title}</h3>
-      <p>{tr.description}</p>
+      <p>{tr.summary}</p>
       <span className="post-card-tags">
         {post.tags.map((tag) => (
           <span key={tag}>{tag}</span>
