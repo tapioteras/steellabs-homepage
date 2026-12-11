@@ -165,7 +165,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// examples',
       heading: 'Samples of the work',
       intro:
-        'Everything below was built AI-assisted — the same approach we use when building for clients.',
+        'Everything below was built AI-assisted — the same approach we use when building for clients. Work we do directly for clients is generally not public, which is why we haven’t published it here.',
       badge: 'AI-built',
       linkLabel: 'Open site →',
       items: [
@@ -292,7 +292,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// esimerkkejä',
       heading: 'Näytteitä tekemisestä',
       intro:
-        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennamme ratkaisuja asiakkaille.',
+        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennamme ratkaisuja asiakkaille. Suoraan asiakkaille tekemämme työt eivät lähtökohtaisesti ole julkisia, joten emme ole julkaisseet niitä tällä sivulla.',
       badge: 'AI-kehitetty',
       linkLabel: 'Avaa sivusto →',
       items: [
