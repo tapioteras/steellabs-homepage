@@ -64,18 +64,18 @@ ${alternates}
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 console.log('wrote dist/sitemap.xml')
 
-// Short links: tidy addresses for sharing (e.g. steellabs.io/kotipalvelin)
+// Short links: tidy addresses for sharing (e.g. steellabs.io/blog/2026-12-11-kotipalvelin)
 // that redirect to a page with campaign tags added, so the shared link stays
 // short while Google Analytics still sees where the visitor came from. Each
 // short page carries the target's preview tags, so link previews still work.
 const SHORT_LINKS = [
   {
-    path: 'kotipalvelin',
+    path: 'blog/2026-12-11-kotipalvelin',
     to: { page: 'post', locale: 'fi', postId: 'energy-monitoring' },
     utm: { utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'linkedin_post' },
   },
   {
-    path: 'homeserver',
+    path: 'en/blog/2026-12-11-home-server',
     to: { page: 'post', locale: 'en', postId: 'energy-monitoring' },
     utm: { utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'linkedin_post' },
   },
