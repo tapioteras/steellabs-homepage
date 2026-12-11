@@ -64,4 +64,54 @@ ${alternates}
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 console.log('wrote dist/sitemap.xml')
 
+// Short links: tidy addresses for sharing (e.g. steellabs.io/kotipalvelin)
+// that redirect to a page with campaign tags added, so the shared link stays
+// short while Google Analytics still sees where the visitor came from. Each
+// short page carries the target's preview tags, so link previews still work.
+const SHORT_LINKS = [
+  {
+    path: 'kotipalvelin',
+    to: { page: 'post', locale: 'fi', postId: 'energy-monitoring' },
+    utm: { utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'linkedin_post' },
+  },
+  {
+    path: 'homeserver',
+    to: { page: 'post', locale: 'en', postId: 'energy-monitoring' },
+    utm: { utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'linkedin_post' },
+  },
+]
+const SITE = 'https://steellabs.io'
+const attr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+for (const link of SHORT_LINKS) {
+  const target = `${absoluteUrl(link.to)}?${new URLSearchParams(link.utm)}`
+  const self = `${SITE}/${link.path}/`
+  // the target's own head, minus its scripts and canonical/og:url (which point here instead)
+  const tags = head(link.to)
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !/rel="(canonical|alternate)"|og:url|application\/ld\+json/.test(l))
+    .join('\n    ')
+  const html = `<!doctype html>
+<html lang="${link.to.locale}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=${attr(target)}" />
+    <link rel="canonical" href="${absoluteUrl(link.to)}" />
+    <meta property="og:url" content="${self}" />
+    ${tags}
+    <script>location.replace(${JSON.stringify(target)})</script>
+  </head>
+  <body>
+    <p><a href="${attr(target)}">${attr(target)}</a></p>
+  </body>
+</html>
+`
+  const out = join(dist, link.path, 'index.html')
+  mkdirSync(dirname(out), { recursive: true })
+  writeFileSync(out, html)
+  console.log(`short link /${link.path}/ -> ${target}`)
+}
+
 rmSync(ssrDir, { recursive: true, force: true })
