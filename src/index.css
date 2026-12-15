@@ -560,6 +560,35 @@ a {
   box-shadow: 0 8px 30px rgba(255, 43, 214, 0.14);
 }
 
+.project-shot {
+  display: block;
+  margin: -1.75rem -1.5rem 0.6rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-shot img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-shot img,
+  .project-card:hover .project-shot img {
+    transition: none;
+    transform: none;
+  }
+}
+
 .project-badge {
   align-self: flex-start;
   font-family: var(--font-mono);

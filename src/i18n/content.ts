@@ -21,10 +21,15 @@ type SkillItem = {
   description: string
 }
 
+export type ProjectImage = 'pig-balance' | 'recipes' | 'working-hours'
+
 type ProjectItem = {
   name: string
   url: string
   description: string
+  /** Screenshot in src/assets/references/<image>.webp */
+  image: ProjectImage
+  imageAlt: string
 }
 
 export type Content = {
@@ -145,16 +150,23 @@ export const content: Record<Locale, Content> = {
           url: 'https://recipes.steellabs.io/',
           description:
             'Recipe app for importing recipes from any source and scaling them (e.g. to 1.5x) — originally hand-coded, later refined with AI.',
+          image: 'recipes',
+          imageAlt: 'Recipe multiplier on a laptop and a phone: recipe search, ingredient tags and the weekly meal planner',
         },
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
           description: 'Working hours tracking and management, built using AI tooling.',
+          image: 'working-hours',
+          imageAlt: 'Working Hours on a laptop and a phone: guided tour with a running timer and project goals',
         },
         {
-          name: 'steel-balance.steellabs.io',
+          name: 'Pig Balance',
           url: 'https://steel-balance.steellabs.io/',
-          description: 'A fast-paced balance game, AI-built.',
+          description:
+            'A cartoon balancing game for the mobile browser: pigs drop onto a rocking seesaw and you drag them to safety before the plank tips them into the mud. Levels, trophies, six pig types, wind gusts, a shared ranking — and a sky that follows your clock from sunrise to moonlight. Single HTML file, no build step, AI-built.',
+          image: 'pig-balance',
+          imageAlt: 'Pig Balance on a laptop and a phone: pigs on a seesaw at sunset and the colourful title screen',
         },
       ],
     },
@@ -243,16 +255,23 @@ export const content: Record<Locale, Content> = {
           url: 'https://recipes.steellabs.io/',
           description:
             'Reseptisovellus reseptien tuontiin mistä tahansa ja niiden kertomiseen (esim. 1,5-kertaiseksi) — alun perin käsin koodattu, myöhemmin ehostettu AI:n avulla.',
+          image: 'recipes',
+          imageAlt: 'Reseptisovellus läppärillä ja puhelimella: reseptihaku, raaka-ainetunnisteet ja viikon ateriasuunnittelu',
         },
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
           description: 'Työaikojen seuranta ja hallinta, rakennettu AI-työkaluja hyödyntäen.',
+          image: 'working-hours',
+          imageAlt: 'Working Hours läppärillä ja puhelimella: opastettu esittely, käynnissä oleva ajastin ja projektin tavoitteet',
         },
         {
-          name: 'steel-balance.steellabs.io',
+          name: 'Pig Balance',
           url: 'https://steel-balance.steellabs.io/',
-          description: 'Nopeatempoinen tasapainopeli, AI-kehitetty.',
+          description:
+            'Sarjakuvamainen tasapainopeli mobiiliselaimeen: possuja putoaa keinulaudalle, ja ne pitää vetää sormella turvaan ennen kuin lauta kallistuu ja paiskaa ne mutaan. Tasoja, pokaaleja, kuusi possutyyppiä, tuulenpuuskia, yhteinen ranking — ja taivas, joka seuraa kelloa auringonnoususta kuutamoon. Yksi HTML-tiedosto ilman käännösvaihetta, AI-kehitetty.',
+          image: 'pig-balance',
+          imageAlt: 'Pig Balance läppärillä ja puhelimella: possuja keinulaudalla auringonlaskussa ja värikäs aloitusnäkymä',
         },
       ],
     },
