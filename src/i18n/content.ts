@@ -161,10 +161,10 @@ export const content: Record<Locale, Content> = {
           imageAlt: 'Working Hours on a laptop and a phone: guided tour with a running timer and project goals',
         },
         {
-          name: 'Pig Balance',
+          name: 'steel-balance.steellabs.io',
           url: 'https://steel-balance.steellabs.io/',
           description:
-            'A cartoon balancing game for the mobile browser: pigs drop onto a rocking seesaw and you drag them to safety before the plank tips them into the mud. Levels, trophies, six pig types, wind gusts, a shared ranking — and a sky that follows your clock from sunrise to moonlight. AI-built from an idea that had been simmering for years — the first pig-balancing prototype dates back to 2015. Single HTML file, no build step.',
+            'Pig Balance – a cartoon balancing game for the mobile browser: pigs drop onto a rocking seesaw and you drag them to safety before the plank tips them into the mud. Levels, trophies, six pig types, wind gusts, a shared ranking — and a sky that follows your clock from sunrise to moonlight. AI-built from an idea that had been simmering for years — the first pig-balancing prototype dates back to 2015. Single HTML file, no build step.',
           image: 'pig-balance',
           imageAlt: 'Pig Balance on a laptop and a phone: pigs on a seesaw at sunset and the colourful title screen',
         },
@@ -266,10 +266,10 @@ export const content: Record<Locale, Content> = {
           imageAlt: 'Working Hours läppärillä ja puhelimella: opastettu esittely, käynnissä oleva ajastin ja projektin tavoitteet',
         },
         {
-          name: 'Pig Balance',
+          name: 'steel-balance.steellabs.io',
           url: 'https://steel-balance.steellabs.io/',
           description:
-            'Sarjakuvamainen tasapainopeli mobiiliselaimeen: possuja putoaa keinulaudalle, ja ne pitää vetää sormella turvaan ennen kuin lauta kallistuu ja paiskaa ne mutaan. Tasoja, pokaaleja, kuusi possutyyppiä, tuulenpuuskia, yhteinen ranking — ja taivas, joka seuraa kelloa auringonnoususta kuutamoon. AI-kehitetty vuosia muhineen idean pohjalta — ensimmäinen possujen tasapainottelu sai alkunsa jo 2015. Yksi HTML-tiedosto ilman käännösvaihetta.',
+            'Pig Balance – sarjakuvamainen tasapainopeli mobiiliselaimeen: possuja putoaa keinulaudalle, ja ne pitää vetää sormella turvaan ennen kuin lauta kallistuu ja paiskaa ne mutaan. Tasoja, pokaaleja, kuusi possutyyppiä, tuulenpuuskia, yhteinen ranking — ja taivas, joka seuraa kelloa auringonnoususta kuutamoon. AI-kehitetty vuosia muhineen idean pohjalta — ensimmäinen possujen tasapainottelu sai alkunsa jo 2015. Yksi HTML-tiedosto ilman käännösvaihetta.',
           image: 'pig-balance',
           imageAlt: 'Pig Balance läppärillä ja puhelimella: possuja keinulaudalla auringonlaskussa ja värikäs aloitusnäkymä',
         },
