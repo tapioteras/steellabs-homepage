@@ -11,8 +11,10 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 }
 
 type NavLink = {
+  /** In-page anchor on the home page (e.g. #osaaminen), or a page of its own */
   href: string
   label: string
+  page?: 'blog'
 }
 
 type SkillItem = {
@@ -64,6 +66,32 @@ export type Content = {
     linkLabel: string
     items: ProjectItem[]
   }
+  blog: {
+    eyebrow: string
+    heading: string
+    intro: string
+    metaTitle: string
+    metaDescription: string
+    readMore: string
+    allPosts: string
+    backToBlog: string
+    backHome: string
+    readingTime: string
+    length: string
+    author: string
+    index: string
+    published: string
+    progress: string
+    ctaHeading: string
+    ctaText: string
+  }
+  share: {
+    label: string
+    native: string
+    copy: string
+    copied: string
+    copyPrompt: string
+  }
   consent: {
     title: string
     text: string
@@ -92,6 +120,7 @@ export const content: Record<Locale, Content> = {
       links: [
         { href: '#osaaminen', label: 'Skills' },
         { href: '#referenssit', label: 'Work' },
+        { href: 'blog', label: 'Blog', page: 'blog' },
         { href: '#yhteys', label: 'Contact' },
       ],
       cta: 'Get in touch',
@@ -102,12 +131,12 @@ export const content: Record<Locale, Content> = {
       titleLine1: 'AI into action.',
       titleLine2Prefix: 'Value made',
       titleLine2Accent: 'visible.',
-      lede: 'I help teams and organizations bring AI into everyday work, one step at a time — and I lead, code, and build analytics myself when that’s the best way to create value. Sometimes the answer is code, sometimes it isn’t. Always a visible, demoable result.',
+      lede: 'We help teams and organizations bring AI into everyday work, one step at a time — and we lead, code, and build analytics ourselves when that’s the best way to create value. Sometimes the answer is code, sometimes it isn’t. Always a visible, demoable result.',
       ctaSecondary: 'See examples',
     },
     skills: {
       eyebrow: '// current expertise',
-      heading: 'What I bring to the table',
+      heading: 'What we bring to the table',
       intro:
         'The goal is always value creation — sometimes that means writing code, sometimes it means something else. What matters is a visible result you can demo to the client, regularly.',
       items: [
@@ -115,7 +144,7 @@ export const content: Record<Locale, Content> = {
           tag: '01',
           title: 'AI coaching for teams & organizations',
           description:
-            'I take AI adoption through step by step — from pilot to everyday use across the whole organization.',
+            'We take AI adoption through step by step — from pilot to everyday use across the whole organization.',
         },
         {
           tag: '02',
@@ -141,7 +170,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// examples',
       heading: 'Samples of the work',
       intro:
-        'Everything below was built AI-assisted — the same approach I use when building for clients.',
+        'Everything below was built AI-assisted — the same approach we use when building for clients. Work we do directly for clients is generally not public, which is why we haven’t published it here.',
       badge: 'AI-built',
       linkLabel: 'Open site →',
       items: [
@@ -156,7 +185,7 @@ export const content: Record<Locale, Content> = {
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
-          description: 'Working hours tracking and management, built using AI tooling.',
+          description: 'Working hours tracking and management, built using AI tooling. We use it ourselves for our own time tracking.',
           image: 'working-hours',
           imageAlt: 'Working Hours on a laptop and a phone: guided tour with a running timer and project goals',
         },
@@ -169,6 +198,34 @@ export const content: Record<Locale, Content> = {
           imageAlt: 'Pig Balance on a laptop and a phone: pigs on a seesaw at sunset and the colourful title screen',
         },
       ],
+    },
+    blog: {
+      eyebrow: '// writing',
+      heading: 'Blog',
+      intro:
+        'Notes from building things with AI: experiments, hobby projects and lessons that carry over to client work.',
+      metaTitle: 'Blog – Steel Labs',
+      metaDescription:
+        'Steel Labs blog: practical notes on building with AI, from hobby projects to lessons for client work.',
+      readMore: 'Read post →',
+      allPosts: 'All posts →',
+      backToBlog: '← All posts',
+      backHome: '← Home',
+      readingTime: 'min read',
+      length: 'Length',
+      author: 'Author',
+      index: 'Contents',
+      published: 'Published',
+      progress: 'Read',
+      ctaHeading: 'Questions, or need a hand?',
+      ctaText: 'Drop me a message:',
+    },
+    share: {
+      label: 'Share',
+      native: 'Share…',
+      copy: 'Copy link',
+      copied: 'Link copied',
+      copyPrompt: 'Copy the link:',
     },
     footer: {
       eyebrow: '// contact',
@@ -197,6 +254,7 @@ export const content: Record<Locale, Content> = {
       links: [
         { href: '#osaaminen', label: 'Osaaminen' },
         { href: '#referenssit', label: 'Referenssit' },
+        { href: 'blog', label: 'Blogi', page: 'blog' },
         { href: '#yhteys', label: 'Yhteys' },
       ],
       cta: 'Ota yhteyttä',
@@ -207,12 +265,12 @@ export const content: Record<Locale, Content> = {
       titleLine1: 'Tekoäly käyttöön.',
       titleLine2Prefix: 'Arvo',
       titleLine2Accent: 'näkyväksi.',
-      lede: 'Autan tiimejä ja organisaatioita ottamaan AI:n osaksi arkea, vaihe vaiheelta — ja johdan, koodaan ja rakennan analytiikkaa kun se on paras tapa tuottaa arvoa. Joskus ratkaisu on koodia, joskus jotain muuta. Aina näkyvä, demottava tulos.',
+      lede: 'Autamme tiimejä ja organisaatioita ottamaan tekoälyn osaksi arkea vaihe vaiheelta. Johdamme, koodaamme ja rakennamme analytiikkaa itse, kun se on paras tapa tuottaa arvoa. Joskus ratkaisu on koodia, joskus jotain muuta. Aina näkyvä, demottava tulos.',
       ctaSecondary: 'Katso esimerkkejä',
     },
     skills: {
       eyebrow: '// nykyosaaminen',
-      heading: 'Mitä tuon pöytään',
+      heading: 'Mitä tuomme pöytään',
       intro:
         'Tavoite on aina arvontuotto — joskus se vaatii ohjelmointia, joskus jotain muuta. Tärkeintä on näkyvä tulos, jota voidaan demota asiakkaalle säännöllisesti.',
       items: [
@@ -220,7 +278,7 @@ export const content: Record<Locale, Content> = {
           tag: '01',
           title: 'AI-sparraus tiimeille & organisaatioille',
           description:
-            'Vien AI:n käyttöönoton ja jalkautuksen läpi vaiheittain — pilotista arkikäyttöön koko organisaatiossa.',
+            'Viemme tekoälyn käyttöönoton läpi vaiheittain — pilotista arkikäyttöön koko organisaatiossa.',
         },
         {
           tag: '02',
@@ -246,7 +304,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: '// esimerkkejä',
       heading: 'Näytteitä tekemisestä',
       intro:
-        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennan ratkaisuja asiakkaille.',
+        'Kaikki alla olevat sivustot on kehitetty AI-avusteisesti — samalla otteella, jolla rakennamme ratkaisuja asiakkaille. Suoraan asiakkaille tekemämme työt eivät lähtökohtaisesti ole julkisia, joten emme ole julkaisseet niitä tällä sivulla.',
       badge: 'AI-kehitetty',
       linkLabel: 'Avaa sivusto →',
       items: [
@@ -261,7 +319,7 @@ export const content: Record<Locale, Content> = {
         {
           name: 'working-hours.steellabs.io',
           url: 'https://working-hours.steellabs.io/',
-          description: 'Työaikojen seuranta ja hallinta, rakennettu AI-työkaluja hyödyntäen.',
+          description: 'Työaikojen seuranta ja hallinta, rakennettu AI-työkaluja hyödyntäen. Käytämme ratkaisua itse omaan tuntikirjanpitoomme.',
           image: 'working-hours',
           imageAlt: 'Working Hours läppärillä ja puhelimella: opastettu esittely, käynnissä oleva ajastin ja projektin tavoitteet',
         },
@@ -274,6 +332,34 @@ export const content: Record<Locale, Content> = {
           imageAlt: 'Pig Balance läppärillä ja puhelimella: possuja keinulaudalla auringonlaskussa ja värikäs aloitusnäkymä',
         },
       ],
+    },
+    blog: {
+      eyebrow: '// kirjoituksia',
+      heading: 'Blogi',
+      intro:
+        'Kokemuksia tekoälyn kanssa rakentamisesta: kokeiluja, harrasteprojekteja ja oppeja, joista on hyötyä myös asiakastöissä.',
+      metaTitle: 'Blogi – Steel Labs',
+      metaDescription:
+        'Steel Labsin blogi: käytännön kokemuksia tekoälyn hyödyntämisestä harrasteprojekteissa ja asiakastöissä.',
+      readMore: 'Lue kirjoitus →',
+      allPosts: 'Kaikki kirjoitukset →',
+      backToBlog: '← Kaikki kirjoitukset',
+      backHome: '← Etusivulle',
+      readingTime: 'min lukuaika',
+      length: 'Lukuaika',
+      author: 'Kirjoittaja',
+      index: 'Sisältö',
+      published: 'Julkaistu',
+      progress: 'Luettu',
+      ctaHeading: 'Heräsikö kysymyksiä tai tarvitsetko apua?',
+      ctaText: 'Laittele viestiä:',
+    },
+    share: {
+      label: 'Jaa',
+      native: 'Jaa…',
+      copy: 'Kopioi linkki',
+      copied: 'Linkki kopioitu',
+      copyPrompt: 'Kopioi linkki:',
     },
     footer: {
       eyebrow: '// yhteys',

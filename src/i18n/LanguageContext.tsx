@@ -1,33 +1,24 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import { content, type Content, type Locale } from './content'
+import type { Route } from '../routes'
 
-// Each language has its own URL (fi at the site root, en under /en/), so the
-// locale is fixed per page: it is passed in from main.tsx / entry-server.tsx,
-// and switching language is a normal link to the other page.
+// Each page has its own URL per language (see src/routes.ts), so the route
+// and its locale are fixed per page: they come from main.tsx /
+// entry-server.tsx, and switching language is a normal link.
 
 type LanguageContextValue = {
   locale: Locale
+  route: Route
   t: Content
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-/** Detects the locale from a URL path: anything under an `/en/` segment is English. */
-export function localeFromPath(pathname: string): Locale {
-  return /(^|\/)en(\/|\/index\.html)?$/.test(pathname) ? 'en' : 'fi'
-}
-
-/**
- * Relative href from the current locale's page to another locale's page.
- * Relative so it works both on steellabs.io and on the github.io subpath.
- */
-export function localeHref(from: Locale, to: Locale): string {
-  if (from === to) return './'
-  return to === 'en' ? './en/' : '../'
-}
-
-export function LanguageProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const value = useMemo<LanguageContextValue>(() => ({ locale, t: content[locale] }), [locale])
+export function LanguageProvider({ route, children }: { route: Route; children: ReactNode }) {
+  const value = useMemo<LanguageContextValue>(
+    () => ({ locale: route.locale, route, t: content[route.locale] }),
+    [route],
+  )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
